@@ -1221,7 +1221,7 @@
         <section class="panel" id="new-phase" aria-label="المرحلة الجديدة بعد المحاكاة" style="margin-bottom:14px">
           <div class="panel-head">
             <h2>المرحلة الجديدة بعد المحاكاة</h2>
-            <span class="status paid">مكتملة — محدّث بتاريخ 27 نوفمبر 2026</span>
+            <span class="status conf">جارية — محدّث بتاريخ 28 نوفمبر 2026</span>
           </div>
           <p style="margin:6px 0 12px; color:var(--muted); font-size:13.5px">
             المحاكاة الستة أيام مغلقة وتقريرها النهائي مسلّم بأرقامه المؤكدة أعلاه ولا تتغير. النشاط التالي مرحلة جديدة منفصلة بأمر المالك بتاريخ 27 نوفمبر 2026 — وقد نُفّذت واعتُمدت، وكل الأرقام أدناه مؤكدة بفحوصات قراءة فقط مستقلة من Odoo (VERIFIED AFTER TESTING)، وكل البيانات تدريبية.
@@ -1266,10 +1266,55 @@
               </p>
             </div>
             <div style="background:var(--panel-soft); border:1px solid var(--line-soft); border-radius:11px; padding:14px">
-              <b style="font-size:15px">المبيعات في المرحلة الجديدة — أهداف فقط</b>
+              <b style="font-size:15px">خطة رفع المبيعات والأرباح — مؤكدة ومسلّمة (28 نوفمبر 2026)</b>
               <p style="margin:6px 0 0; color:var(--muted); font-size:13.5px">
-                لم يُنفَّذ أي أمر بيع جديد في هذه المرحلة حتى الآن: المبيعات أهداف فقط، ولا أوامر بيع تخمينية إطلاقاً — البيع على طلبات فعلية فقط.
+                أمران بيع حقيقيان بالأسعار الكاملة من غير أي خصومات، مؤكدان ومسلّمان بالكامل بتاريخ 28 نوفمبر 2026:
               </p>
+              <div class="table-wrap">
+                <table style="min-width:0; font-size:13px">
+                  <thead>
+                    <tr><th scope="col">الأمر</th><th scope="col">العميل</th><th scope="col">التسليم</th><th scope="col">الإجمالي شامل الضريبة (ج.م)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="ord-no num">S00025</td><td>كمبيوتر هاوس</td><td class="num">WH/OUT/00011</td><td class="num">13,395</td></tr>
+                    <tr><td class="ord-no num">S00026</td><td>سوبر ماركت الأمانة</td><td class="num">WH/OUT/00012</td><td class="num">9,690</td></tr>
+                    <tr><td colspan="3"><b>الإجمالي</b></td><td class="num"><b>23,085</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:8px 0 0; color:var(--muted); font-size:13.5px">
+                بنود S00025: كيبورد 10، ماوس 10، سماعة 5.
+              </p>
+              <p style="margin:2px 0 0; color:var(--muted); font-size:13.5px">
+                بنود S00026: تيشرت أبيض 5، تيشرت أسود 5، تيشرت V-neck 5، حذاء رياضي 3، كاب 3، هودي M 1 + L 1.
+              </p>
+              <p style="margin:6px 0 0; color:var(--muted); font-size:13.5px">
+                الربح الإجمالي المتوقع من الأمرين: <b class="num" style="color:var(--text)">10,675.30 ج.م</b>. الفواتير لم تُنشأ بعد — إنشاؤها هي المرحلة التالية، ورقم المبيعات الرئيسي في اللوحة لا يتغيّر حتى تُرحَّل الفواتير.
+              </p>
+            </div>
+            <div style="background:var(--panel-soft); border:1px solid var(--line-soft); border-radius:11px; padding:14px">
+              <b style="font-size:15px">المخزون بعد التسليم (28 نوفمبر 2026)</b>
+              <p style="margin:6px 0 0; color:var(--muted); font-size:13.5px">
+                أرصدة WH/Stock بعد تسليم أمري S00025 وS00026:
+              </p>
+              <div class="table-wrap">
+                <table style="min-width:0; font-size:13px">
+                  <thead>
+                    <tr><th scope="col">المنتج</th><th scope="col">الكمية</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>كيبورد</td><td class="num">65</td></tr>
+                    <tr><td>ماوس</td><td class="num">65</td></tr>
+                    <tr><td>سماعة رأس</td><td class="num">15</td></tr>
+                    <tr><td>تيشرت قطن أبيض</td><td class="num">15</td></tr>
+                    <tr><td>تيشرت أسود</td><td class="num">10</td></tr>
+                    <tr><td>تيشرت V-neck</td><td class="num">10</td></tr>
+                    <tr><td>حذاء رياضي</td><td class="num">7</td></tr>
+                    <tr><td>كاب</td><td class="num">7</td></tr>
+                    <tr><td>هودي شتوي (كل المقاسات)</td><td class="num">7</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
           <p class="table-note">
@@ -1931,7 +1976,7 @@
           '+ مصروف': '+ expense',
           '33,560 ج.م': 'EGP 33,560',
           'المرحلة الجديدة بعد المحاكاة': 'New Phase After the Simulation',
-          'مكتملة — محدّث بتاريخ 27 نوفمبر 2026': 'Completed — updated 27 November 2026',
+          'جارية — محدّث بتاريخ 28 نوفمبر 2026': 'In progress — updated 28 November 2026',
           'المحاكاة الستة أيام مغلقة وتقريرها النهائي مسلّم بأرقامه المؤكدة أعلاه ولا تتغير. النشاط التالي مرحلة جديدة منفصلة بأمر المالك بتاريخ 27 نوفمبر 2026 — وقد نُفّذت واعتُمدت، وكل الأرقام أدناه مؤكدة بفحوصات قراءة فقط مستقلة من Odoo (VERIFIED AFTER TESTING)، وكل البيانات تدريبية.': 'The six-day simulation is closed and its final report was delivered with the confirmed figures above, which do not change. The following activity is a separate new phase ordered by the owner on 27 November 2026 — it has been executed and approved, and all figures below are confirmed by independent read-only checks from Odoo (VERIFIED AFTER TESTING). All data is training data.',
           'المشتريات (الخطة 1) — مكتملة': 'Purchases (Plan 1) — Completed',
           'أمر الشراء': 'Purchase order',
@@ -1969,6 +2014,25 @@
           '— بلا قسائم رواتب وبلا دفع.': '— with no payslips and no payment.',
           'المبيعات في المرحلة الجديدة — أهداف فقط': 'Sales in the New Phase — Targets Only',
           'لم يُنفَّذ أي أمر بيع جديد في هذه المرحلة حتى الآن: المبيعات أهداف فقط، ولا أوامر بيع تخمينية إطلاقاً — البيع على طلبات فعلية فقط.': 'No new sales order has been executed in this phase so far: sales are targets only, with no speculative sales orders at all — selling is on actual orders only.',
+          'خطة رفع المبيعات والأرباح — مؤكدة ومسلّمة (28 نوفمبر 2026)': 'Sales & Profit Growth Plan — Confirmed & Fully Delivered (28 November 2026)',
+          'أمران بيع حقيقيان بالأسعار الكاملة من غير أي خصومات، مؤكدان ومسلّمان بالكامل بتاريخ 28 نوفمبر 2026:': 'Two real sales orders at full prices with no discounts at all, confirmed and fully delivered on 28 November 2026:',
+          'الأمر': 'Order',
+          'التسليم': 'Delivery',
+          'الإجمالي شامل الضريبة (ج.م)': 'Total incl. tax (EGP)',
+          'بنود S00025: كيبورد 10، ماوس 10، سماعة 5.': 'S00025 items: keyboard 10, mouse 10, headphones 5.',
+          'بنود S00026: تيشرت أبيض 5، تيشرت أسود 5، تيشرت V-neck 5، حذاء رياضي 3، كاب 3، هودي M 1 + L 1.': 'S00026 items: white T-shirt 5, black T-shirt 5, V-neck T-shirt 5, running shoes 3, cap 3, hoodie M 1 + L 1.',
+          'الربح الإجمالي المتوقع من الأمرين:': 'Expected gross profit from the two orders:',
+          '10,675.30 ج.م': 'EGP 10,675.30',
+          '. الفواتير لم تُنشأ بعد — إنشاؤها هي المرحلة التالية، ورقم المبيعات الرئيسي في اللوحة لا يتغيّر حتى تُرحَّل الفواتير.': '. The invoices have not been created yet — creating them is the next stage, and the dashboard\'s main sales figure does not change until the invoices are posted.',
+          'المخزون بعد التسليم (28 نوفمبر 2026)': 'Stock After Delivery (28 November 2026)',
+          'أرصدة WH/Stock بعد تسليم أمري S00025 وS00026:': 'WH/Stock balances after delivering orders S00025 and S00026:',
+          'كيبورد': 'Keyboard',
+          'ماوس': 'Mouse',
+          'تيشرت أسود': 'Black T-shirt',
+          'تيشرت V-neck': 'V-neck T-shirt',
+          'حذاء رياضي': 'Running shoes',
+          'كاب': 'Cap',
+          'هودي شتوي (كل المقاسات)': 'Winter hoodie (all sizes)',
           'أرقام لقطة المحاكاة في باقي اللوحة (المبيعات والمخزون والبنك والذمم والدائنون وميزان المراجعة) تبقى كما هي — لقطة 27 نوفمبر 2026 قبل اختبارات UAT — ولا تحل أرقام هذه المرحلة محلها.': 'The simulation snapshot figures elsewhere in the dashboard (sales, inventory, bank, receivables, payables, and trial balance) remain as they are — the 27 November 2026 snapshot before the UAT tests — and this phase\'s figures do not replace them.',
           'زيادة الكفاءة': 'Greater Efficiency',
           'أتمتة العمليات وتقليل الأخطاء': 'Process automation and fewer errors',
