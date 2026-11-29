@@ -130,6 +130,12 @@
       .plain-note{font-size:13px; font-weight:600; color:#9cc2ff; margin-top:8px; line-height:1.6}
       .plain-note .pn-tag{color:#5eeaa0; font-weight:800}
       .plain-note.report-note{margin:2px 0 12px}
+      .report-summary{
+        background:#0c211a; border:1px solid #1d7a4c; border-radius:10px;
+        padding:10px 14px; margin:0 0 12px; font-size:14.5px; font-weight:600; line-height:1.7;
+        font-variant-numeric:tabular-nums;
+      }
+      .report-summary .rs-tag{color:#5eeaa0; font-weight:800}
       .tech{font-size:11px; color:var(--muted2); font-weight:600; white-space:nowrap}
 
       /* ===== KPI cards ===== */
@@ -316,8 +322,8 @@
       @media print{
         .sidebar,.topbar,.no-print,.filter-bar,.f-actions,#printBar,#csvBar{display:none !important}
         body{background:#fff; color:#111}
-        .panel,.mstat,.summary{background:#fff !important; border-color:#bbb !important; color:#111}
-        .plain-note,.plain-note .pn-tag{color:#333 !important}
+        .panel,.mstat,.summary,.report-summary{background:#fff !important; border-color:#bbb !important; color:#111}
+        .plain-note,.plain-note .pn-tag,.report-summary .rs-tag{color:#333 !important}
         .panel-head .hint,.mstat .ms-label,.table-note,.rc-name{color:#444 !important}
         th,td{border-color:#ccc !important; color:#111}
         .rc-track{background:#e5e5e5}
@@ -563,25 +569,11 @@
           </div>
         </div>
 
-        <section class="summary" id="summary" aria-label="الخلاصة بكلام بسيط">
-          <h2>
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h6"/></svg>
-            الخلاصة بكلام بسيط
-          </h2>
-          <ul>
-            <li>بعنا بضاعة بـ 65,508 جنيه من 11 طلب بيع مؤكد.</li>
-            <li>قبضنا من العملاء 23,613 جنيه، ولسه لينا عندهم 18,924 جنيه ما اتدفعتش.</li>
-            <li>في المخزن بضاعة 360 وحدة قيمتها 47,325.72 جنيه.</li>
-            <li>رصيد البنك دلوقتي 36,740.50 جنيه.</li>
-            <li>وعلينا للموردين 50,841.19 جنيه لسه ما دفعناهاش.</li>
-          </ul>
-        </section>
-
         <div class="snapshot" id="snapshot" role="note">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
           <div>
             <b>تنبيه مصدر البيانات:</b>
-            <span>كل الأرقام في هذه اللوحة لقطة مؤكدة بتاريخ <b>29 نوفمبر 2026</b> من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo — وهي <b>ليست مزامنة حية</b> مع Odoo، و<b>كل البيانات تدريبية وليست حقيقية</b> (لا أموال ولا عمليات حقيقية).</span>
+            <span>كل الأرقام في هذه اللوحة لقطة مؤكدة بتاريخ <b>29 نوفمبر 2026</b> من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo، و<b>كل البيانات تدريبية وليست حقيقية</b> (لا أموال ولا عمليات حقيقية).</span>
             <div style="margin-top:7px"><b>آخر تحديث للبيانات: 29 نوفمبر 2026</b> <span>— أي نشاط جديد لا يُضاف إلى هذا البرنامج إلا بعد التحقق منه وقراءته من Odoo فقط، ولا تُعرض أي أرقام غير مؤكدة.</span></div>
           </div>
         </div>
@@ -1044,7 +1036,7 @@
             <p style="margin:6px 0 0; color:var(--muted); font-size:13.5px">
               كل تقرير بالأسفل فيه فلاتر شغالة (اليوم، العميل، المورد، المنتج/الفئة، الحالة) — أي تغيير في فلتر يحدّث
               الجدول والرسم البياني وبطاقات الملخص وعدد النتائج في نفس اللحظة، مع تصدير CSV وطباعة للنتيجة المفلترة فقط.
-              <b style="color:var(--text)">الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026 وليست استعلاماً حياً من Odoo، وكل البيانات تدريبية وليست حقيقية.</b>
+              <b style="color:var(--text)">الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026، وكل البيانات تدريبية وليست حقيقية.</b>
               الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 نوفمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).
             </p>
           </div>
@@ -1055,6 +1047,7 @@
               <h2>تقرير المبيعات</h2>
               <span class="count-badge" id="salesCount">—</span>
             </div>
+            <div class="report-summary"><span class="rs-tag">ملخص مبسط:</span> بِعنا بـ 65,508 جنيه من 11 طلب مؤكد، اتحصّل منها 23,613، ولسه لينا 18,924 عند العملاء.</div>
             <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيجمع كل طلبات البيع: مين اشترى وبكام واتدفع ولا لسه.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
@@ -1129,6 +1122,7 @@
               <h2>تقرير المشتريات</h2>
               <span class="count-badge" id="purchCount">—</span>
             </div>
+            <div class="report-summary"><span class="rs-tag">ملخص مبسط:</span> اشترينا بضاعة للمخزن، وعلينا للموردين 50,841.19 جنيه لسه ما اتدفعتش — منها فواتير موردين 33,060 وفواتير UAT 1,368 وفاتورة الهودي 5,700 ومصروفات 500.</div>
             <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيجمع كل اللي اشتريناه من الموردين وبكام.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
@@ -1191,6 +1185,7 @@
               <h2>تقرير المخزون</h2>
               <span class="count-badge" id="invCount">—</span>
             </div>
+            <div class="report-summary"><span class="rs-tag">ملخص مبسط:</span> في المخزن دلوقتي 360 وحدة بقيمة 47,325.72 جنيه.</div>
             <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيوريك البضاعة الموجودة في المخازن وعدد كل صنف.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
@@ -1238,6 +1233,7 @@
               <h2>تقرير الرواتب</h2>
               <span class="count-badge" id="payCount">—</span>
             </div>
+            <div class="report-summary"><span class="rs-tag">ملخص مبسط:</span> مرتبات نوفمبر اتسجلت، والمكافأة 24,000 جنيه (24 موظف × 1,000) مستحقة بتاريخ 30/11.</div>
             <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيوريك مرتب كل موظف: اتدفع ولا لسه مسودة.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
@@ -1292,6 +1288,7 @@
               <h2>تقرير الفلوس المستحقة — عملاء وموردون</h2>
               <span class="count-badge" id="recCount">—</span>
             </div>
+            <div class="report-summary"><span class="rs-tag">ملخص مبسط:</span> لينا عند العملاء 18,924 جنيه، وعلينا للموردين 50,841.19 جنيه.</div>
             <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيوريك مين ليه فلوس عندنا ومين لينا فلوس عنده.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
@@ -1499,7 +1496,7 @@
 
         <footer class="foot">
           <b>Smart ERP System</b> — لوحة تحكم شركة <b>Salah og (Training)</b> على Odoo.<br />
-          البيانات لقطة مؤكدة بتاريخ 29 نوفمبر 2026 من التقرير النهائي للمحاكاة — ليست مزامنة حية مع Odoo، وكل البيانات تدريبية وليست حقيقية.
+          آخر تحديث للبيانات: 29 نوفمبر 2026 — وكل البيانات تدريبية وليست حقيقية.
         </footer>
       </main>
     </div>
@@ -1957,9 +1954,7 @@
           'كل الأرقام في هذه اللوحة لقطة مؤكدة بتاريخ': 'All figures in this dashboard are a confirmed snapshot dated',
           '27 نوفمبر 2026': '27 November 2026',
           '29 نوفمبر 2026': '29 November 2026',
-          'من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo — وهي': 'from the final report of the Salah og (Training) simulation on Odoo — and they are',
-          'ليست مزامنة حية': 'not a live sync',
-          'مع Odoo، و': 'with Odoo, and ',
+          'من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo، و': 'from the final report of the Salah og (Training) simulation on Odoo, and',
           'كل البيانات تدريبية وليست حقيقية': 'all data is training data, not real',
           '(لا أموال ولا عمليات حقيقية).': '(no real money or real transactions).',
           'آخر تحديث للبيانات: 29 نوفمبر 2026': 'Last data update: 29 November 2026',
@@ -2077,7 +2072,7 @@
           'المصدر الوحيد للأرقام: التقرير النهائي لمحاكاة الأيام الستة (27 نوفمبر 2026) — أي قسم بلا رقم مؤكد يظهر «لا توجد بيانات» بدل أي تقدير.': 'The sole source of the figures: the final report of the six-day simulation (27 November 2026) — any section without a confirmed figure shows "No data" instead of any estimate.',
           'فلاتر حقيقية تعيد حساب الجدول والرسم والإجماليات فوراً': 'Real filters that instantly recalculate the table, chart, and totals',
           'كل تقرير بالأسفل فيه فلاتر شغالة (اليوم، العميل، المورد، المنتج/الفئة، الحالة) — أي تغيير في فلتر يحدّث الجدول والرسم البياني وبطاقات الملخص وعدد النتائج في نفس اللحظة، مع تصدير CSV وطباعة للنتيجة المفلترة فقط.': 'Every report below has working filters (day, customer, supplier, product/category, status) — any filter change instantly updates the table, chart, summary cards, and result count, with CSV export and printing of the filtered result only.',
-          'الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026 وليست استعلاماً حياً من Odoo، وكل البيانات تدريبية وليست حقيقية.': 'The filters run on the confirmed snapshot dated 27 November 2026, not a live query from Odoo, and all data is training data, not real.',
+          'الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026، وكل البيانات تدريبية وليست حقيقية.': 'The filters run on the confirmed snapshot dated 27 November 2026, and all data is training data, not real.',
           'الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 نوفمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).': 'The available days are only the documented days (25, 26 and 27 November 2026); the older orders are grouped under "Before the simulation" with their real dates documented from Odoo (25–26 November 2026).',
           'تقرير المبيعات': 'Sales Report',
           'اليوم / التاريخ': 'Day / Date',
@@ -2312,7 +2307,7 @@
           'فريق دعم متخصص على مدار الساعة': 'A dedicated support team around the clock',
           '— لوحة تحكم شركة': '— dashboard of the',
           'على Odoo.': 'company on Odoo.',
-          'البيانات لقطة مؤكدة بتاريخ 29 نوفمبر 2026 من التقرير النهائي للمحاكاة — ليست مزامنة حية مع Odoo، وكل البيانات تدريبية وليست حقيقية.': 'The data is a confirmed snapshot dated 29 November 2026 from the final simulation report — not a live sync with Odoo, and all data is training data, not real.',
+          'آخر تحديث للبيانات: 29 نوفمبر 2026 — وكل البيانات تدريبية وليست حقيقية.': 'Last data update: 29 November 2026 — and all data is training data, not real.',
           'مؤشرات رئيسية': 'Key Indicators',
           'ملخص الحسابات المؤكدة': 'Confirmed Accounts Summary',
           'أقسام النظام': 'System Sections',
@@ -2385,12 +2380,12 @@
           'نسخ محتوى CSV': 'Copy CSV content',
           'تم النسخ': 'Copied',
           'إغلاق': 'Close',
-          'الخلاصة بكلام بسيط': 'The Summary — in Plain Words',
-          'بعنا بضاعة بـ 65,508 جنيه من 11 طلب بيع مؤكد.': 'We sold EGP 65,508 worth of goods in 11 confirmed sales orders.',
-          'قبضنا من العملاء 23,613 جنيه، ولسه لينا عندهم 18,924 جنيه ما اتدفعتش.': 'Customers have paid us EGP 23,613 so far, and EGP 18,924 is still unpaid.',
-          'في المخزن بضاعة 360 وحدة قيمتها 47,325.72 جنيه.': 'The warehouse holds 360 units of stock worth EGP 47,325.72.',
-          'رصيد البنك دلوقتي 36,740.50 جنيه.': 'The bank balance right now is EGP 36,740.50.',
-          'وعلينا للموردين 50,841.19 جنيه لسه ما دفعناهاش.': 'We still owe suppliers EGP 50,841.19 that has not been paid yet.',
+          'ملخص مبسط:': 'Simple summary:',
+          'بِعنا بـ 65,508 جنيه من 11 طلب مؤكد، اتحصّل منها 23,613، ولسه لينا 18,924 عند العملاء.': 'We sold EGP 65,508 worth of goods from 11 confirmed orders; EGP 23,613 of that has been collected, and EGP 18,924 is still owed to us by customers.',
+          'اشترينا بضاعة للمخزن، وعلينا للموردين 50,841.19 جنيه لسه ما اتدفعتش — منها فواتير موردين 33,060 وفواتير UAT 1,368 وفاتورة الهودي 5,700 ومصروفات 500.': 'We bought stock for the warehouse, and we owe suppliers EGP 50,841.19 that has not been paid yet — including supplier invoices of EGP 33,060, UAT invoices of EGP 1,368, the hoodie bill of EGP 5,700, and expenses of EGP 500.',
+          'في المخزن دلوقتي 360 وحدة بقيمة 47,325.72 جنيه.': 'The warehouse now holds 360 units worth EGP 47,325.72.',
+          'مرتبات نوفمبر اتسجلت، والمكافأة 24,000 جنيه (24 موظف × 1,000) مستحقة بتاريخ 30/11.': 'November salaries have been recorded, and the bonus of EGP 24,000 (24 employees × EGP 1,000) is due on 30/11.',
+          'لينا عند العملاء 18,924 جنيه، وعلينا للموردين 50,841.19 جنيه.': 'Customers owe us EGP 18,924, and we owe suppliers EGP 50,841.19.',
           'ببساطة:': 'In plain words:',
           'ده إجمالي فلوس البيع المؤكد.': 'This is the total money from all confirmed sales.',
           'ده المكسب اللي فضل من مبيعات المحاكاة بعد خصم التكلفة.': 'This is the profit left from the simulation sales after deducting the cost.',
