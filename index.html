@@ -3,9 +3,9 @@
   <head>
     <script>
       (function () {
-        var l = 'en';
-        try { l = localStorage.getItem('smart-erp-lang') || 'en'; } catch (e) { l = 'en'; }
-        if (l !== 'ar') l = 'en';
+        var l = 'ar';
+        try { l = localStorage.getItem('smart-erp-lang') || 'ar'; } catch (e) { l = 'ar'; }
+        if (l !== 'en') l = 'ar';
         window.__lang = l;
         document.documentElement.lang = l;
         document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
@@ -117,6 +117,20 @@
       .snapshot svg{color:#ffc44d; margin-top:2px}
       .snapshot b{color:#ffd97a}
       .snapshot span{color:#e8dcc0}
+
+      /* ===== Plain-language summary & notes ===== */
+      .summary{
+        background:#0c211a; border:1px solid #1d7a4c; border-radius:var(--radius);
+        padding:16px 18px 13px; margin-bottom:14px;
+      }
+      .summary h2{font-size:19px; font-weight:800; display:flex; align-items:center; gap:9px}
+      .summary h2 svg{color:var(--green)}
+      .summary ul{margin:9px 0 2px; padding-inline-start:22px; font-variant-numeric:tabular-nums}
+      .summary li{margin:4px 0; font-size:15.5px}
+      .plain-note{font-size:13px; font-weight:600; color:#9cc2ff; margin-top:8px; line-height:1.6}
+      .plain-note .pn-tag{color:#5eeaa0; font-weight:800}
+      .plain-note.report-note{margin:2px 0 12px}
+      .tech{font-size:11px; color:var(--muted2); font-weight:600; white-space:nowrap}
 
       /* ===== KPI cards ===== */
       .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:14px}
@@ -302,7 +316,8 @@
       @media print{
         .sidebar,.topbar,.no-print,.filter-bar,.f-actions,#printBar,#csvBar{display:none !important}
         body{background:#fff; color:#111}
-        .panel,.mstat{background:#fff !important; border-color:#bbb !important; color:#111}
+        .panel,.mstat,.summary{background:#fff !important; border-color:#bbb !important; color:#111}
+        .plain-note,.plain-note .pn-tag{color:#333 !important}
         .panel-head .hint,.mstat .ms-label,.table-note,.rc-name{color:#444 !important}
         th,td{border-color:#ccc !important; color:#111}
         .rc-track{background:#e5e5e5}
@@ -435,8 +450,8 @@
       </div>
       <div style="display:flex; align-items:center; gap:8px">
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-setlang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-setlang="ar" aria-pressed="false">عربي</button>
+          <button type="button" class="lang-btn" data-setlang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-setlang="ar" aria-pressed="true">عربي</button>
         </div>
         <button id="navToggle" type="button" aria-label="فتح قائمة الأقسام" aria-expanded="false" aria-controls="sidebar">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -459,8 +474,8 @@
 
         <div class="side-lang">
           <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" data-setlang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-setlang="ar" aria-pressed="false">عربي</button>
+            <button type="button" class="lang-btn" data-setlang="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-setlang="ar" aria-pressed="true">عربي</button>
           </div>
         </div>
 
@@ -534,8 +549,8 @@
           </div>
           <div class="hero-actions">
             <div class="lang-switch" role="group" aria-label="Language">
-              <button type="button" class="lang-btn" data-setlang="en" aria-pressed="true">EN</button>
-              <button type="button" class="lang-btn" data-setlang="ar" aria-pressed="false">عربي</button>
+              <button type="button" class="lang-btn" data-setlang="en" aria-pressed="false">EN</button>
+              <button type="button" class="lang-btn" data-setlang="ar" aria-pressed="true">عربي</button>
             </div>
             <a class="btn primary" href="https://edu-salah1.odoo.com" target="_blank" rel="noopener">
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
@@ -547,6 +562,20 @@
             </a>
           </div>
         </div>
+
+        <section class="summary" id="summary" aria-label="الخلاصة بكلام بسيط">
+          <h2>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h6"/></svg>
+            الخلاصة بكلام بسيط
+          </h2>
+          <ul>
+            <li>بعنا بضاعة بـ 65,508 جنيه من 11 طلب بيع مؤكد.</li>
+            <li>قبضنا من العملاء 23,613 جنيه، ولسه لينا عندهم 18,924 جنيه ما اتدفعتش.</li>
+            <li>في المخزن بضاعة 360 وحدة قيمتها 47,325.72 جنيه.</li>
+            <li>رصيد البنك دلوقتي 36,740.50 جنيه.</li>
+            <li>وعلينا للموردين 50,841.19 جنيه لسه ما دفعناهاش.</li>
+          </ul>
+        </section>
 
         <div class="snapshot" id="snapshot" role="note">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -569,6 +598,7 @@
               <div class="k-sub">11 أمراً مؤكداً — كلها مفوترة</div>
               <div class="k-detail">26,520 أوامر أساسية قبل المحاكاة + 11,913 منفذة أثناء المحاكاة + 3,990 اختبار D2 + 23,085 خطة رفع المبيعات والأرباح</div>
               <div class="k-scope">النطاق: كل الأوامر المؤكدة — حتى 28 نوفمبر 2026</div>
+              <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده إجمالي فلوس البيع المؤكد.</div>
             </div>
           </div>
           <div class="kpi">
@@ -580,6 +610,7 @@
               <div class="k-value num">7,158.42 <small>ج.م</small></div>
               <div class="k-sub">ربح المحاكاة — مبيعاتها <b class="num">11,913 ج.م</b> — المنفذ أثناء المحاكاة فقط</div>
               <div class="k-scope">النطاق: المحاكاة فقط — لقطة 27 نوفمبر 2026</div>
+              <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده المكسب اللي فضل من مبيعات المحاكاة بعد خصم التكلفة.</div>
             </div>
           </div>
           <div class="kpi">
@@ -592,6 +623,7 @@
               <div class="k-sub">المدفوع منها <b class="num">23,613 ج.م</b></div>
               <div class="k-detail">8 محاكاة + 1 اختبار D2 + 2 خطة جديدة — كلها مؤكدة ومفوترة</div>
               <div class="k-scope">النطاق: كل الأوامر المؤكدة — حتى 28 نوفمبر 2026</div>
+              <div class="plain-note"><span class="pn-tag">ببساطة:</span> دول عدد طلبات البيع المؤكدة كلها.</div>
             </div>
           </div>
           <div class="kpi">
@@ -599,11 +631,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
             <div>
-              <div class="k-label">العملاء — ذمم مدينة</div>
+              <div class="k-label">فلوس لينا عند العملاء <small class="tech">(ذمم مدينة)</small></div>
               <div class="k-value num">18,924 <small>ج.م</small></div>
               <div class="k-sub">ثلاث فواتير <b class="warn">غير مدفوعة</b></div>
               <div class="k-detail">INV/2026/00003 ‏<span class="num">14,820</span> + INV/2026/00009 ‏<span class="num">3,990</span> + INV/2026/00010 ‏<span class="num">114</span> ج.م</div>
               <div class="k-scope">النطاق: لقطة مؤكدة — 29 نوفمبر 2026</div>
+              <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده فلوس لينا عند العملاء لسه ما اتدفعتش.</div>
             </div>
           </div>
         </section>
@@ -613,10 +646,11 @@
           <div class="cell">
             <div class="c-label">
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/><path d="M8 21h8"/></svg>
-              ميزان المراجعة
+              ميزان المراجعة <small class="tech">(Trial Balance)</small>
             </div>
             <div class="c-value num">571,393.09 = 571,393.09</div>
             <div class="c-sub">مدين = دائن — متوازن بالكامل</div>
+            <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده معناه إن الحسابات متوازنة: المدين قد الدائن بالظبط.</div>
           </div>
           <div class="cell" id="inventory">
             <div class="c-label">
@@ -626,6 +660,7 @@
             <div class="c-value num">360 <small>وحدة</small></div>
             <div class="c-sub">بقيمة <span class="num">47,325.72</span> ج.م</div>
             <div class="c-sub">دفتر الأستاذ <span class="num">47,325.73</span> ج.م — فرق تقريب 0.01</div>
+            <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده قيمة البضاعة اللي في المخزن دلوقتي.</div>
           </div>
           <div class="cell">
             <div class="c-label">
@@ -634,14 +669,16 @@
             </div>
             <div class="c-value num">36,740.50 <small>ج.م</small></div>
             <div class="c-sub">رصيد دفتر الأستاذ — شاشة المطابقة 26,740.50 ج.م، والفرق 10,000 ج.م قيد رأس المال الافتتاحي التدريبي MISC/2026/11/0001</div>
+            <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده رصيد الفلوس الموجود في البنك دلوقتي.</div>
           </div>
           <div class="cell" id="purchases">
             <div class="c-label">
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>
-              مستحق للموردين
+              مستحق للموردين <small class="tech">(ذمم دائنة)</small>
             </div>
             <div class="c-value num">50,841.19 <small>ج.م</small></div>
             <div class="c-sub">ذمم دائنة مؤكدة — لقطة 29 نوفمبر 2026</div>
+            <div class="plain-note"><span class="pn-tag">ببساطة:</span> ده فلوس علينا للموردين لسه ما اتدفعتش.</div>
           </div>
         </section>
 
@@ -652,6 +689,7 @@
               <h2>المبيعات الشهرية — نوفمبر 2026</h2>
               <span class="hint">تراكم مبيعات المحاكاة داخل الشهر</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> الرسم ده بيوريك مبيعات المحاكاة كانت بتزيد إزاي يوم بعد يوم لحد ما وصلت 11,913 جنيه.</p>
             <svg viewBox="0 0 640 268" width="100%" style="height:auto; display:block" dir="ltr" role="img" aria-label="رسم خطي: تراكم مبيعات المحاكاة من 10,602 جنيه بعد مبيعات اليوم الثالث، إلى 10,887 بعد أمر المتجر، إلى 11,913 جنيه بعد بيع الهودي">
               <!-- gridlines: 0 / 3,000 / 6,000 / 9,000 / 12,000 -->
               <g stroke="#1c3050" stroke-width="1">
@@ -699,6 +737,7 @@
               <h2>المبيعات حسب الفئة</h2>
               <span class="tax-tag">قبل الضريبة</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> الرسم ده بيقسم المبيعات حسب نوع المنتج: إلكترونيات وتيشرتات وهودي.</p>
             <div style="display:flex; justify-content:center; padding:6px 0 2px">
               <svg viewBox="0 0 200 200" width="196" height="196" dir="ltr" role="img" aria-label="رسم دائري: إلكترونيات 5,450 جنيه بنسبة 52.2 بالمئة، تيشرتات 4,100 جنيه بنسبة 39.2 بالمئة، هودي 900 جنيه بنسبة 8.6 بالمئة">
                 <g transform="rotate(-90 100 100)" fill="none" stroke-width="30">
@@ -726,6 +765,7 @@
               <h2>آخر الطلبات</h2>
               <span class="hint">كل أوامر البيع المؤكدة — 11 أمراً</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> الجدول ده فيه كل طلبات البيع المؤكدة وحالة كل طلب: اتدفع ولا لسه.</p>
             <div class="table-wrap">
               <table class="orders-table">
                 <thead>
@@ -837,6 +877,7 @@
               <h2>المصروفات مقابل الإيرادات — المحاكاة</h2>
               <span class="hint">أرقام المحاكاة الستة أيام فقط</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> الرسم ده بيقارن اللي بعنا بيه في المحاكاة بتكلفة البضاعة، والفرق بينهم هو الربح.</p>
             <div class="bars" dir="ltr">
               <div class="bar-col">
                 <div class="bar" style="height:190px; background:#2e7cf6"><span class="b-val num" style="color:#5ea0ff">11,913</span></div>
@@ -951,7 +992,7 @@
               <a href="#report-receivables">
                 <span class="r-ic">
                   <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                  تقرير الذمم — عملاء وموردون
+                  تقرير الفلوس المستحقة — عملاء وموردون
                 </span>
                 <span class="go num">ذمم 18,924 ج.م</span>
               </a>
@@ -1014,6 +1055,7 @@
               <h2>تقرير المبيعات</h2>
               <span class="count-badge" id="salesCount">—</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيجمع كل طلبات البيع: مين اشترى وبكام واتدفع ولا لسه.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
                 <label for="sDate">اليوم / التاريخ</label>
@@ -1065,10 +1107,10 @@
               </div>
             </div>
             <div class="mini-stats">
-              <div class="mstat"><div class="ms-label">إجمالي النتائج المفلترة — مؤكدة فقط</div><div class="ms-value num" id="salesTotal">—</div></div>
+              <div class="mstat"><div class="ms-label">إجمالي البيع الظاهر (مؤكد فقط)</div><div class="ms-value num" id="salesTotal">—</div></div>
               <div class="mstat"><div class="ms-label">المدفوع منها</div><div class="ms-value num" id="salesPaid">—</div></div>
               <div class="mstat"><div class="ms-label">غير المدفوع</div><div class="ms-value num" id="salesUnpaid">—</div></div>
-              <div class="mstat"><div class="ms-label">المسودات (UAT)</div><div class="ms-value num" id="salesDraft">—</div></div>
+              <div class="mstat"><div class="ms-label">مسودات الاختبار</div><div class="ms-value num" id="salesDraft">—</div></div>
             </div>
             <p class="uat-line" id="salesUatLine"></p>
             <div class="rchart" id="salesChart" aria-label="رسم المبيعات المفلترة حسب اليوم"></div>
@@ -1087,6 +1129,7 @@
               <h2>تقرير المشتريات</h2>
               <span class="count-badge" id="purchCount">—</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيجمع كل اللي اشتريناه من الموردين وبكام.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
                 <label for="pDate">اليوم / التاريخ</label>
@@ -1130,7 +1173,7 @@
               <div class="mstat"><div class="ms-label">إجمالي النتائج المفلترة</div><div class="ms-value num" id="purchTotal">—</div></div>
               <div class="mstat"><div class="ms-label">المؤكد منها</div><div class="ms-value num" id="purchConfirmed">—</div></div>
               <div class="mstat"><div class="ms-label">مسودات</div><div class="ms-value num" id="purchDraft">—</div></div>
-              <div class="mstat"><div class="ms-label">مستحق الموردين الإجمالي (لقطة)</div><div class="ms-value num">50,841.19 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">إجمالي اللي علينا للموردين (لقطة)</div><div class="ms-value num">50,841.19 <small>ج.م</small></div></div>
             </div>
             <div class="rchart" id="purchChart" aria-label="رسم المشتريات المفلترة حسب اليوم"></div>
             <div class="table-wrap">
@@ -1148,6 +1191,7 @@
               <h2>تقرير المخزون</h2>
               <span class="count-badge" id="invCount">—</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيوريك البضاعة الموجودة في المخازن وعدد كل صنف.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
                 <label for="iWarehouse">المخزن</label>
@@ -1194,6 +1238,7 @@
               <h2>تقرير الرواتب</h2>
               <span class="count-badge" id="payCount">—</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيوريك مرتب كل موظف: اتدفع ولا لسه مسودة.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
                 <label for="hEmployee">الموظف</label>
@@ -1229,7 +1274,7 @@
               <div class="mstat"><div class="ms-label">صافي النتائج المفلترة</div><div class="ms-value num" id="payTotal">—</div></div>
               <div class="mstat"><div class="ms-label">المدفوع / المسوّى</div><div class="ms-value num" id="payPaid">—</div></div>
               <div class="mstat"><div class="ms-label">المسودات</div><div class="ms-value num" id="payDraft">—</div></div>
-              <div class="mstat"><div class="ms-label">حساب صافي الرواتب 210100</div><div class="ms-value num">0 <small>ج.م — مسوّى</small></div></div>
+              <div class="mstat"><div class="ms-label">حساب الرواتب المستحقة (210100)</div><div class="ms-value num">0 <small>ج.م — مسوّى</small></div></div>
             </div>
             <div class="rchart" id="payChart" aria-label="رسم الرواتب المفلترة حسب الموظف"></div>
             <div class="table-wrap">
@@ -1244,16 +1289,17 @@
           <!-- Receivables / payables report -->
           <section class="panel report-panel" id="report-receivables" aria-label="تقرير الذمم المفلتر">
             <div class="panel-head">
-              <h2>تقرير الذمم — عملاء وموردون</h2>
+              <h2>تقرير الفلوس المستحقة — عملاء وموردون</h2>
               <span class="count-badge" id="recCount">—</span>
             </div>
+            <p class="plain-note report-note"><span class="pn-tag">ببساطة:</span> التقرير ده بيوريك مين ليه فلوس عندنا ومين لينا فلوس عنده.</p>
             <div class="filter-bar no-print">
               <div class="f-group">
                 <label for="rType">النوع</label>
                 <select id="rType" class="flt" data-report="receivables">
                   <option value="all">الكل</option>
-                  <option value="customer">عملاء (ذمم مدينة)</option>
-                  <option value="supplier">موردون (ذمم دائنة)</option>
+                  <option value="customer">عملاء (لينا فلوس عندهم)</option>
+                  <option value="supplier">موردون (علينا فلوس ليهم)</option>
                 </select>
               </div>
               <div class="f-group">
@@ -1283,10 +1329,10 @@
               </div>
             </div>
             <div class="mini-stats">
-              <div class="mstat"><div class="ms-label">ذمم مدينة مفلترة (عملاء)</div><div class="ms-value num" id="recCustomers">—</div></div>
-              <div class="mstat"><div class="ms-label">ذمم دائنة مفلترة (موردون)</div><div class="ms-value num" id="recSuppliers">—</div></div>
-              <div class="mstat"><div class="ms-label">إجمالي ذمم العملاء المؤكد</div><div class="ms-value num">18,924 <small>ج.م</small></div></div>
-              <div class="mstat"><div class="ms-label">إجمالي ذمم الموردين المؤكد</div><div class="ms-value num">50,841.19 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">فلوس لينا عند العملاء (بعد الفلترة)</div><div class="ms-value num" id="recCustomers">—</div></div>
+              <div class="mstat"><div class="ms-label">فلوس علينا للموردين (بعد الفلترة)</div><div class="ms-value num" id="recSuppliers">—</div></div>
+              <div class="mstat"><div class="ms-label">إجمالي اللي لينا عند العملاء</div><div class="ms-value num">18,924 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">إجمالي اللي علينا للموردين</div><div class="ms-value num">50,841.19 <small>ج.م</small></div></div>
             </div>
             <div class="rchart" id="recChart" aria-label="رسم الذمم المفلترة حسب الطرف"></div>
             <div class="table-wrap">
@@ -1297,10 +1343,10 @@
             </div>
             <p class="table-note">ذمم العملاء المؤكدة ثلاث فواتير غير مدفوعة: INV/2026/00003 لكمبيوتر هاوس (14,820 ج.م) وINV/2026/00009 ‏(3,990 ج.م) وINV/2026/00010 ‏(114 ج.م) — إجماليها 18,924 ج.م؛ وطلبات الأمانة مدفوعة بالكامل فمستحقها صفر. ذمم الموردين (حساب 220100) إجماليها المؤكد 50,841.19 ج.م، ويُعرض صف «مستحقات أخرى» بقيمة 500 ج.م — فاتورة مصروف أحمد سامي BILL/2026/11/0004 — حتى يكتمل تفصيل الذمم الدائنة إلى الإجمالي المؤكد كما في تفصيل الذمم بالأسفل.</p>
             <div style="margin-top:12px; background:var(--panel-soft); border:1px solid var(--line-soft); border-radius:11px; padding:12px 14px">
-              <b style="font-size:14px">تفصيل الذمم المؤكد (لقطة 29 نوفمبر 2026)</b>
+              <b style="font-size:14px">تفصيل الفلوس المستحقة (لقطة 29 نوفمبر 2026)</b>
               <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-top:9px; font-size:13.5px">
-                <div><span style="color:var(--muted)">ذمم عملاء — مدينة:</span><br />INV/2026/00003 (كمبيوتر هاوس) <span class="num">14,820</span> + INV/2026/00009 <span class="num">3,990</span> + INV/2026/00010 <span class="num">114</span> = <b class="num">18,924 ج.م</b></div>
-                <div><span style="color:var(--muted)">ذمم موردين — دائنة:</span><br />فواتير موردين <span class="num">33,060</span> (10,260 + 22,800) + BILL/2026/11/0013 <span class="num">10,213.19</span> + فواتير UAT <span class="num">1,368</span> + BILL/2026/11/0014 <span class="num">5,700</span> + مستحقات أخرى <span class="num">500</span> (BILL/2026/11/0004 — فاتورة مصروف أحمد سامي) = <b class="num">50,841.19 ج.م</b></div>
+                <div><span style="color:var(--muted)">فلوس لينا عند العملاء:</span><br />INV/2026/00003 (كمبيوتر هاوس) <span class="num">14,820</span> + INV/2026/00009 <span class="num">3,990</span> + INV/2026/00010 <span class="num">114</span> = <b class="num">18,924 ج.م</b></div>
+                <div><span style="color:var(--muted)">فلوس علينا للموردين:</span><br />فواتير موردين <span class="num">33,060</span> (10,260 + 22,800) + BILL/2026/11/0013 <span class="num">10,213.19</span> + فواتير UAT <span class="num">1,368</span> + BILL/2026/11/0014 <span class="num">5,700</span> + مستحقات أخرى <span class="num">500</span> (BILL/2026/11/0004 — فاتورة مصروف أحمد سامي) = <b class="num">50,841.19 ج.م</b></div>
               </div>
             </div>
           </section>
@@ -1883,7 +1929,7 @@
       })();
     </script>
       <script>
-      /* ===== Bilingual UI (EN default / AR) — language-only layer; data, figures and references unchanged ===== */
+      /* ===== Bilingual UI (AR default / EN) — language-only layer; data, figures and references unchanged ===== */
       (function () {
         var EN = {
           'Smart ERP System — لوحة تحكم Salah og': 'Smart ERP System — Salah og Dashboard',
@@ -2338,7 +2384,49 @@
           'حفظ الملف': 'Save file',
           'نسخ محتوى CSV': 'Copy CSV content',
           'تم النسخ': 'Copied',
-          'إغلاق': 'Close'
+          'إغلاق': 'Close',
+          'الخلاصة بكلام بسيط': 'The Summary — in Plain Words',
+          'بعنا بضاعة بـ 65,508 جنيه من 11 طلب بيع مؤكد.': 'We sold EGP 65,508 worth of goods in 11 confirmed sales orders.',
+          'قبضنا من العملاء 23,613 جنيه، ولسه لينا عندهم 18,924 جنيه ما اتدفعتش.': 'Customers have paid us EGP 23,613 so far, and EGP 18,924 is still unpaid.',
+          'في المخزن بضاعة 360 وحدة قيمتها 47,325.72 جنيه.': 'The warehouse holds 360 units of stock worth EGP 47,325.72.',
+          'رصيد البنك دلوقتي 36,740.50 جنيه.': 'The bank balance right now is EGP 36,740.50.',
+          'وعلينا للموردين 50,841.19 جنيه لسه ما دفعناهاش.': 'We still owe suppliers EGP 50,841.19 that has not been paid yet.',
+          'ببساطة:': 'In plain words:',
+          'ده إجمالي فلوس البيع المؤكد.': 'This is the total money from all confirmed sales.',
+          'ده المكسب اللي فضل من مبيعات المحاكاة بعد خصم التكلفة.': 'This is the profit left from the simulation sales after deducting the cost.',
+          'دول عدد طلبات البيع المؤكدة كلها.': 'This is the number of all confirmed sales orders.',
+          'ده فلوس لينا عند العملاء لسه ما اتدفعتش.': 'This is money customers owe us that has not been paid yet.',
+          'ده معناه إن الحسابات متوازنة: المدين قد الدائن بالظبط.': 'This means the books balance: total debits exactly equal total credits.',
+          'ده قيمة البضاعة اللي في المخزن دلوقتي.': 'This is the value of the goods in the warehouse right now.',
+          'ده رصيد الفلوس الموجود في البنك دلوقتي.': 'This is the money currently sitting in the bank.',
+          'ده فلوس علينا للموردين لسه ما اتدفعتش.': 'This is money we owe suppliers that has not been paid yet.',
+          'الرسم ده بيوريك مبيعات المحاكاة كانت بتزيد إزاي يوم بعد يوم لحد ما وصلت 11,913 جنيه.': 'This chart shows how simulation sales grew day by day until they reached EGP 11,913.',
+          'الرسم ده بيقسم المبيعات حسب نوع المنتج: إلكترونيات وتيشرتات وهودي.': 'This chart splits sales by product type: electronics, T-shirts, and hoodies.',
+          'الجدول ده فيه كل طلبات البيع المؤكدة وحالة كل طلب: اتدفع ولا لسه.': 'This table lists all confirmed sales orders and each order\u2019s status: paid or not yet.',
+          'الرسم ده بيقارن اللي بعنا بيه في المحاكاة بتكلفة البضاعة، والفرق بينهم هو الربح.': 'This chart compares what we sold during the simulation with the cost of the goods — the difference is the profit.',
+          'التقرير ده بيجمع كل طلبات البيع: مين اشترى وبكام واتدفع ولا لسه.': 'This report lists every sales order: who bought, how much, and whether it was paid.',
+          'التقرير ده بيجمع كل اللي اشتريناه من الموردين وبكام.': 'This report lists everything we bought from suppliers and what it cost.',
+          'التقرير ده بيوريك البضاعة الموجودة في المخازن وعدد كل صنف.': 'This report shows the stock in the warehouses and the quantity of each item.',
+          'التقرير ده بيوريك مرتب كل موظف: اتدفع ولا لسه مسودة.': 'This report shows each employee\u2019s pay: paid, or still a draft.',
+          'التقرير ده بيوريك مين ليه فلوس عندنا ومين لينا فلوس عنده.': 'This report shows who owes us money and who we owe money to.',
+          'فلوس لينا عند العملاء': 'Money Owed to Us by Customers',
+          '(ذمم مدينة)': '(Receivables)',
+          '(Trial Balance)': '',
+          '(ذمم دائنة)': '(Payables)',
+          'تقرير الفلوس المستحقة — عملاء وموردون': 'Money Owed Report — Customers & Suppliers',
+          'تفصيل الفلوس المستحقة (لقطة 29 نوفمبر 2026)': 'Money owed breakdown (snapshot 29 November 2026)',
+          'فلوس لينا عند العملاء:': 'Money customers owe us:',
+          'فلوس علينا للموردين:': 'Money we owe suppliers:',
+          'فلوس لينا عند العملاء (بعد الفلترة)': 'Money customers owe us (filtered)',
+          'فلوس علينا للموردين (بعد الفلترة)': 'Money we owe suppliers (filtered)',
+          'إجمالي اللي لينا عند العملاء': 'Total customers owe us',
+          'إجمالي اللي علينا للموردين': 'Total we owe suppliers',
+          'عملاء (لينا فلوس عندهم)': 'Customers (they owe us)',
+          'موردون (علينا فلوس ليهم)': 'Suppliers (we owe them)',
+          'إجمالي البيع الظاهر (مؤكد فقط)': 'Total sales shown (confirmed only)',
+          'إجمالي اللي علينا للموردين (لقطة)': 'Total we owe suppliers (snapshot)',
+          'مسودات الاختبار': 'Test drafts',
+          'حساب الرواتب المستحقة (210100)': 'Salaries payable account (210100)'
         };
         window.__I18N_EN = EN;
 
