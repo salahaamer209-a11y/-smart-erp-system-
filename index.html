@@ -118,7 +118,7 @@
       .snapshot b{color:#ffd97a}
       .snapshot span{color:#e8dcc0}
 
-      /* ===== Visitor stats strip (GoatCounter) ===== */
+      /* ===== Visitor stats strip (Firebase) ===== */
       .visitor-strip{
         display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px;
         background:var(--panel); border:1px solid var(--line-soft); border-radius:var(--radius);
@@ -589,7 +589,7 @@
           </div>
         </div>
 
-        <!-- Visitor stats (GoatCounter) -->
+        <!-- Visitor stats (Firebase) -->
         <section class="visitor-strip" aria-label="إحصائيات الزوار">
           <span class="vs-title">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -607,7 +607,7 @@
             <span class="vs-label">زيارات اليوم</span>
             <span class="vs-value num" id="gcTodayVisits" data-dyn>—</span>
           </span>
-          <span class="vs-live"><span class="vs-dot" aria-hidden="true"></span>GoatCounter</span>
+          <span class="vs-live"><span class="vs-dot" aria-hidden="true"></span>Firebase</span>
         </section>
 
         <div class="snapshot" id="snapshot" role="note">
@@ -2563,19 +2563,18 @@
       })();
     </script>
 
-    <!-- GoatCounter visitor tracking -->
-    <script data-goatcounter="https://smarterp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <!-- Visitor counter (Firebase Realtime Database) -->
     <script>
-      /* ===== Visitor counter (GoatCounter public counter endpoint) =====
-         Fills the visitor strip from smarterp.goatcounter.com/counter/TOTAL.json.
-         If the numbers cannot load (ad-blocker, no network, counter not enabled),
-         the strip quietly keeps showing "—" and nothing else is affected. */
+      /* ===== Visitor counter (Firebase Realtime Database REST API) =====
+         Base: https://smart-erp-counter-default-rtdb.firebaseio.com
+         - counters/totalVisits      : +1 once per browsing session (sessionStorage)
+         - counters/uniqueVisitors   : +1 once per browser, ever (localStorage)
+         - counters/daily/<YYYY-MM-DD> : +1 once per session, local date
+         Increments use a PUT with the server value {".sv": {"increment": 1}},
+         which returns the new total. If any request fails, that cell quietly
+         keeps showing "—" and nothing else on the page is affected. */
       (function () {
-        function parseCount(v) {
-          if (v === null || v === undefined) return null;
-          var n = parseInt(String(v).replace(/[^0-9]/g, ''), 10);
-          return isNaN(n) ? null : n;
-        }
+        var BASE = 'https://smart-erp-counter-default-rtdb.firebaseio.com';
         function fmt(n) {
           try { return n.toLocaleString('en-US'); } catch (e) { return String(n); }
         }
@@ -2583,25 +2582,71 @@
           var el = document.getElementById(id);
           if (el) el.textContent = txt;
         }
+        function isNum(v) { return typeof v === 'number' && isFinite(v); }
         if (!window.fetch) return;
-        fetch('https://smarterp.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
-          .then(function (r) { if (!r.ok) throw new Error('counter unavailable'); return r.json(); })
-          .then(function (d) {
-            if (!d) return;
-            var total = parseCount(d.count);
-            var unique = parseCount(d.count_unique);
-            if (unique !== null) setText('gcTotalVisitors', fmt(unique));
-            else if (total !== null) setText('gcTotalVisitors', fmt(total));
-            if (total !== null) setText('gcTotalVisits', fmt(total));
-            /* Show today's visits only if the endpoint provides them. */
-            var today = parseCount(d.count_today !== undefined ? d.count_today : d.today);
-            if (today !== null) {
-              setText('gcTodayVisits', fmt(today));
-              var cell = document.getElementById('gcTodayStat');
-              if (cell) cell.hidden = false;
-            }
-          })
-          .catch(function () { /* keep the quiet "—" placeholders */ });
+        /* Do not count while printing / in print preview. */
+        try { if (window.matchMedia && window.matchMedia('print').matches) return; } catch (e) { /* ignore */ }
+
+        function todayKey() {
+          var d = new Date();
+          var m = d.getMonth() + 1, day = d.getDate();
+          return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+        }
+        var day = todayKey();
+
+        var countedSession = false, countedUnique = false;
+        try {
+          countedSession = !!sessionStorage.getItem('smart-erp-fb-session');
+          countedUnique = !!localStorage.getItem('smart-erp-fb-unique');
+        } catch (e) { /* storage unavailable in this context */ }
+
+        function incr(path) {
+          return fetch(BASE + '/' + path + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ '.sv': { 'increment': 1 } })
+          }).then(function (r) { if (!r.ok) throw new Error('counter unavailable'); return r.json(); });
+        }
+        function read(path) {
+          return fetch(BASE + '/' + path + '.json', { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('counter unavailable'); return r.json(); });
+        }
+        function showToday(v) {
+          if (!isNum(v)) return;
+          setText('gcTodayVisits', fmt(v));
+          var cell = document.getElementById('gcTodayStat');
+          if (cell) cell.hidden = false;
+        }
+
+        /* Total visits + today's visits: once per session, otherwise just read. */
+        if (!countedSession) {
+          try { sessionStorage.setItem('smart-erp-fb-session', '1'); } catch (e) { /* ignore */ }
+          incr('counters/totalVisits')
+            .then(function (v) { if (isNum(v)) setText('gcTotalVisits', fmt(v)); })
+            .catch(function () { /* keep the quiet "—" placeholder */ });
+          incr('counters/daily/' + day)
+            .then(showToday)
+            .catch(function () { /* keep the quiet "—" placeholder */ });
+        } else {
+          read('counters/totalVisits')
+            .then(function (v) { if (isNum(v)) setText('gcTotalVisits', fmt(v)); })
+            .catch(function () { /* keep the quiet "—" placeholder */ });
+          read('counters/daily/' + day)
+            .then(showToday)
+            .catch(function () { /* keep the quiet "—" placeholder */ });
+        }
+
+        /* Unique visitors: once per browser, otherwise just read. */
+        if (!countedUnique) {
+          try { localStorage.setItem('smart-erp-fb-unique', '1'); } catch (e) { /* ignore */ }
+          incr('counters/uniqueVisitors')
+            .then(function (v) { if (isNum(v)) setText('gcTotalVisitors', fmt(v)); })
+            .catch(function () { /* keep the quiet "—" placeholder */ });
+        } else {
+          read('counters/uniqueVisitors')
+            .then(function (v) { if (isNum(v)) setText('gcTotalVisitors', fmt(v)); })
+            .catch(function () { /* keep the quiet "—" placeholder */ });
+        }
       })();
     </script>
 
