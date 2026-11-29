@@ -134,6 +134,11 @@
       .kpi .k-detail{font-size:11.5px; color:var(--muted2); margin-top:3px; line-height:1.55}
       .kpi .k-sub b{color:var(--green)}
       .kpi .k-sub b.warn{color:var(--orange)}
+      .kpi .k-scope{
+        display:inline-block; margin-top:8px; font-size:11px; font-weight:700; line-height:1.6;
+        color:var(--muted); background:var(--panel2); border:1px solid var(--line);
+        border-radius:999px; padding:1px 9px;
+      }
 
       /* ===== Account summary strip ===== */
       .strip{
@@ -244,6 +249,16 @@
 
       /* ===== Filtered reports ===== */
       .status.draft{background:#3d2c07; color:#ffc44d; border:1px solid #6b4d0d}
+      .tax-tag{
+        display:inline-block; background:var(--green-d); color:#5eeaa0; border:1px solid #1d7a4c;
+        border-radius:999px; padding:2px 12px; font-size:12.5px; font-weight:700; white-space:nowrap;
+      }
+      .uat-line{
+        display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+        background:#2b2107; border:1px dashed #6b4d0d; border-radius:10px;
+        padding:9px 13px; font-size:13.5px; color:#e8dcc0; margin:0 0 12px;
+      }
+      .uat-line b{color:#ffc44d}
       .status.conf{background:var(--blue-d); color:#9cc2ff; border:1px solid #2e5aa8}
       .report-panel{margin-bottom:14px}
       .count-badge{
@@ -285,12 +300,14 @@
       .rc-val{font-weight:700; text-align:end}
       .rc-empty{font-size:13px; color:var(--muted)}
       @media print{
-        .sidebar,.topbar,.no-print,.filter-bar,.f-actions,#printBar{display:none !important}
+        .sidebar,.topbar,.no-print,.filter-bar,.f-actions,#printBar,#csvBar{display:none !important}
         body{background:#fff; color:#111}
         .panel,.mstat{background:#fff !important; border-color:#bbb !important; color:#111}
         .panel-head .hint,.mstat .ms-label,.table-note,.rc-name{color:#444 !important}
         th,td{border-color:#ccc !important; color:#111}
         .rc-track{background:#e5e5e5}
+        .uat-line{background:#fff !important; color:#111 !important; border-color:#bbb !important}
+        .uat-line b{color:#111 !important}
       }
 
       /* ===== Print preview mode ===== */
@@ -304,6 +321,24 @@
       #printBar span{flex:1 1 260px}
       #printBar .fbtn{flex:none}
       body.printing #printBar{display:flex}
+
+      /* ===== CSV export bar (save link + copy fallback) ===== */
+      #csvBar{
+        display:none; align-items:center; gap:12px; flex-wrap:wrap;
+        background:var(--green-d); border:1px solid #1d7a4c; border-radius:var(--radius);
+        padding:12px 16px; margin-bottom:14px; font-size:14px; color:#d9fbe9;
+      }
+      #csvBar.show{display:flex}
+      #csvBar svg{color:#5eeaa0; flex:none}
+      #csvBar span{flex:1 1 260px}
+      #csvBar .fbtn{flex:none}
+      #csvSaveLink{text-decoration:none}
+      #csvText{
+        flex:1 1 100%; width:100%; min-height:96px; resize:vertical;
+        background:#081c12; color:#d9fbe9; border:1px solid #1d7a4c; border-radius:9px;
+        padding:9px 11px; font-size:12px; line-height:1.5; direction:ltr; text-align:left;
+        font-family:ui-monospace, Menlo, Consolas, monospace;
+      }
       body.printing .topbar,
       body.printing .sidebar{display:none !important}
       body.printing .main > *:not(#filtered-reports):not(#printBar){display:none !important}
@@ -367,6 +402,11 @@
         table{min-width:0; font-size:13px}
         th,td{padding:8px 6px}
         .ord-no{white-space:normal; word-break:break-all}
+        .orders-table td{white-space:normal}
+        .orders-table .ord-no{white-space:nowrap; word-break:normal}
+        .orders-table{font-size:12px}
+        .orders-table th,.orders-table td{padding:7px 4px}
+        .orders-table .status{font-size:11px; padding:2px 7px}
         .kpis{grid-template-columns:1fr}
         .strip{grid-template-columns:1fr}
         .modules{grid-template-columns:repeat(2,1fr)}
@@ -480,7 +520,7 @@
 
         <div class="side-note">
           <b>Salah og (Training)</b>
-          بيانات محاكاة تدريبية على Odoo — لقطة مؤكدة بتاريخ 27 نوفمبر 2026.
+          بيانات محاكاة تدريبية على Odoo — لقطة مؤكدة بتاريخ 29 نوفمبر 2026.
           <span class="tag">بيانات تدريبية — ليست حقيقية</span>
         </div>
       </aside>
@@ -512,8 +552,8 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
           <div>
             <b>تنبيه مصدر البيانات:</b>
-            <span>كل الأرقام في هذه اللوحة لقطة مؤكدة بتاريخ <b>27 نوفمبر 2026</b> من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo — وهي <b>ليست مزامنة حية</b> مع Odoo، و<b>كل البيانات تدريبية وليست حقيقية</b> (لا أموال ولا عمليات حقيقية).</span>
-            <div style="margin-top:7px"><b>آخر تحديث للبيانات: 27 نوفمبر 2026</b> <span>— أي نشاط جديد لا يُضاف إلى هذا البرنامج إلا بعد التحقق منه وقراءته من Odoo فقط، ولا تُعرض أي أرقام غير مؤكدة.</span></div>
+            <span>كل الأرقام في هذه اللوحة لقطة مؤكدة بتاريخ <b>29 نوفمبر 2026</b> من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo — وهي <b>ليست مزامنة حية</b> مع Odoo، و<b>كل البيانات تدريبية وليست حقيقية</b> (لا أموال ولا عمليات حقيقية).</span>
+            <div style="margin-top:7px"><b>آخر تحديث للبيانات: 29 نوفمبر 2026</b> <span>— أي نشاط جديد لا يُضاف إلى هذا البرنامج إلا بعد التحقق منه وقراءته من Odoo فقط، ولا تُعرض أي أرقام غير مؤكدة.</span></div>
           </div>
         </div>
 
@@ -527,7 +567,8 @@
               <div class="k-label">إجمالي المبيعات</div>
               <div class="k-value num">65,508 <small>ج.م</small></div>
               <div class="k-sub">11 أمراً مؤكداً — كلها مفوترة</div>
-              <div class="k-detail">38,433 محاكاة + 3,990 اختبار D2 + 23,085 خطة رفع المبيعات والأرباح</div>
+              <div class="k-detail">26,520 أوامر أساسية قبل المحاكاة + 11,913 منفذة أثناء المحاكاة + 3,990 اختبار D2 + 23,085 خطة رفع المبيعات والأرباح</div>
+              <div class="k-scope">النطاق: كل الأوامر المؤكدة — حتى 28 نوفمبر 2026</div>
             </div>
           </div>
           <div class="kpi">
@@ -537,7 +578,8 @@
             <div>
               <div class="k-label">إجمالي الأرباح</div>
               <div class="k-value num">7,158.42 <small>ج.م</small></div>
-              <div class="k-sub">ربح المحاكاة — مبيعاتها <b class="num">11,913 ج.م</b></div>
+              <div class="k-sub">ربح المحاكاة — مبيعاتها <b class="num">11,913 ج.م</b> — المنفذ أثناء المحاكاة فقط</div>
+              <div class="k-scope">النطاق: المحاكاة فقط — لقطة 27 نوفمبر 2026</div>
             </div>
           </div>
           <div class="kpi">
@@ -549,6 +591,7 @@
               <div class="k-value num">11 <small>أوامر مؤكدة</small></div>
               <div class="k-sub">المدفوع منها <b class="num">23,613 ج.م</b></div>
               <div class="k-detail">8 محاكاة + 1 اختبار D2 + 2 خطة جديدة — كلها مؤكدة ومفوترة</div>
+              <div class="k-scope">النطاق: كل الأوامر المؤكدة — حتى 28 نوفمبر 2026</div>
             </div>
           </div>
           <div class="kpi">
@@ -557,8 +600,10 @@
             </span>
             <div>
               <div class="k-label">العملاء — ذمم مدينة</div>
-              <div class="k-value num">14,820 <small>ج.م</small></div>
-              <div class="k-sub">فاتورة واحدة <b class="warn">غير مدفوعة</b> (INV/2026/00003)</div>
+              <div class="k-value num">18,924 <small>ج.م</small></div>
+              <div class="k-sub">ثلاث فواتير <b class="warn">غير مدفوعة</b></div>
+              <div class="k-detail">INV/2026/00003 ‏<span class="num">14,820</span> + INV/2026/00009 ‏<span class="num">3,990</span> + INV/2026/00010 ‏<span class="num">114</span> ج.م</div>
+              <div class="k-scope">النطاق: لقطة مؤكدة — 29 نوفمبر 2026</div>
             </div>
           </div>
         </section>
@@ -570,7 +615,7 @@
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/><path d="M8 21h8"/></svg>
               ميزان المراجعة
             </div>
-            <div class="c-value num">446,438.19 = 446,438.19</div>
+            <div class="c-value num">571,393.09 = 571,393.09</div>
             <div class="c-sub">مدين = دائن — متوازن بالكامل</div>
           </div>
           <div class="cell" id="inventory">
@@ -578,24 +623,25 @@
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
               المخزون
             </div>
-            <div class="c-value num">329 <small>وحدة</small></div>
-            <div class="c-sub">بقيمة <span class="num">47,581.49</span> ج.م</div>
+            <div class="c-value num">360 <small>وحدة</small></div>
+            <div class="c-sub">بقيمة <span class="num">47,325.72</span> ج.م</div>
+            <div class="c-sub">دفتر الأستاذ <span class="num">47,325.73</span> ج.م — فرق تقريب 0.01</div>
           </div>
           <div class="cell">
             <div class="c-label">
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
               البنك — حساب 160100
             </div>
-            <div class="c-value num">13,655.50 <small>ج.م</small></div>
-            <div class="c-sub">الرصيد النهائي المؤكد بعد المطابقات</div>
+            <div class="c-value num">36,740.50 <small>ج.م</small></div>
+            <div class="c-sub">رصيد دفتر الأستاذ — شاشة المطابقة 26,740.50 ج.م، والفرق 10,000 ج.م قيد رأس المال الافتتاحي التدريبي MISC/2026/11/0001</div>
           </div>
           <div class="cell" id="purchases">
             <div class="c-label">
               <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>
               مستحق للموردين
             </div>
-            <div class="c-value num">33,560 <small>ج.م</small></div>
-            <div class="c-sub">ذمم دائنة مؤكدة في نهاية المحاكاة</div>
+            <div class="c-value num">50,841.19 <small>ج.م</small></div>
+            <div class="c-sub">ذمم دائنة مؤكدة — لقطة 29 نوفمبر 2026</div>
           </div>
         </section>
 
@@ -651,7 +697,7 @@
           <section class="panel span5" aria-label="المبيعات حسب الفئة">
             <div class="panel-head">
               <h2>المبيعات حسب الفئة</h2>
-              <span class="hint">بدون ضريبة</span>
+              <span class="tax-tag">قبل الضريبة</span>
             </div>
             <div style="display:flex; justify-content:center; padding:6px 0 2px">
               <svg viewBox="0 0 200 200" width="196" height="196" dir="ltr" role="img" aria-label="رسم دائري: إلكترونيات 5,450 جنيه بنسبة 52.2 بالمئة، تيشرتات 4,100 جنيه بنسبة 39.2 بالمئة، هودي 900 جنيه بنسبة 8.6 بالمئة">
@@ -678,41 +724,64 @@
           <section class="panel span7" aria-label="آخر الطلبات">
             <div class="panel-head">
               <h2>آخر الطلبات</h2>
-              <span class="hint">أحدث أوامر البيع المؤكدة بالاسم في التقرير النهائي</span>
+              <span class="hint">كل أوامر البيع المؤكدة — 11 أمراً</span>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="orders-table">
                 <thead>
-                  <tr><th scope="col">رقم الطلب</th><th scope="col">العميل</th><th scope="col">المبلغ (ج.م)</th><th scope="col">الحالة</th></tr>
+                  <tr><th scope="col">رقم الطلب</th><th scope="col">التاريخ</th><th scope="col">العميل</th><th scope="col">المبلغ (ج.م)</th><th scope="col">الحالة</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="ord-no num">S00022</td><td>الأمانة</td><td class="num">1,026</td>
+                    <td class="ord-no num">S00026</td><td>28 نوفمبر 2026</td><td>الأمانة</td><td class="num">9,690</td>
                     <td><span class="status paid">مدفوعة</span></td>
                   </tr>
                   <tr>
-                    <td class="ord-no num">S00020</td><td>الأمانة</td><td class="num">285</td>
+                    <td class="ord-no num">S00025</td><td>28 نوفمبر 2026</td><td>كمبيوتر هاوس</td><td class="num">13,395</td>
                     <td><span class="status paid">مدفوعة</span></td>
                   </tr>
                   <tr>
-                    <td class="ord-no num">S00019</td><td>كمبيوتر هاوس</td><td class="num">4,902</td>
+                    <td class="ord-no num">S00023</td><td>27 نوفمبر 2026</td><td>عميل اختبار UAT</td><td class="num">3,990</td>
+                    <td><span class="status conf">مؤكدة</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ord-no num">S00022</td><td>27 نوفمبر 2026</td><td>الأمانة</td><td class="num">1,026</td>
                     <td><span class="status paid">مدفوعة</span></td>
                   </tr>
                   <tr>
-                    <td class="ord-no num">S00018</td><td>الأمانة</td><td class="num">5,700</td>
+                    <td class="ord-no num">S00020</td><td>26 نوفمبر 2026</td><td>الأمانة</td><td class="num">285</td>
                     <td><span class="status paid">مدفوعة</span></td>
                   </tr>
                   <tr>
-                    <td class="ord-no num">INV/2026/00003</td><td>كمبيوتر هاوس</td><td class="num">14,820</td>
+                    <td class="ord-no num">S00019</td><td>26 نوفمبر 2026</td><td>كمبيوتر هاوس</td><td class="num">4,902</td>
+                    <td><span class="status paid">مدفوعة</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ord-no num">S00018</td><td>26 نوفمبر 2026</td><td>الأمانة</td><td class="num">5,700</td>
+                    <td><span class="status paid">مدفوعة</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ord-no num">S00016</td><td>26 نوفمبر 2026</td><td>الأمانة</td><td class="num">5,700</td>
+                    <td><span class="status paid">مدفوعة</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ord-no num">S00003</td><td>26 نوفمبر 2026</td><td>كمبيوتر هاوس</td><td class="num">14,820</td>
                     <td><span class="status unpaid">غير مدفوعة</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ord-no num">S00005</td><td>25 نوفمبر 2026</td><td>الأمانة</td><td class="num">4,000</td>
+                    <td><span class="status paid">مدفوعة</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ord-no num">S00001</td><td>25 نوفمبر 2026</td><td>الأمانة</td><td class="num">2,000</td>
+                    <td><span class="status paid">مدفوعة</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p class="table-note">
-              الإجمالي المؤكد: <b class="num">8 أوامر بيع بإجمالي 38,433 ج.م</b> — المدفوع <b class="num">23,613 ج.م</b>،
-              والمتبقي فاتورة واحدة غير مدفوعة <b class="num">INV/2026/00003 بمبلغ 14,820 ج.م</b> لصالح كمبيوتر هاوس.
-              الجدول يعرض أحدث الطلبات المذكورة بالاسم فقط.
+              الإجمالي المؤكد: <b class="num">11 أمر بيع بإجمالي 65,508 ج.م</b> — قبل تنفيذ المحاكاة <b class="num">26,520 ج.م</b>، وأثناء المحاكاة <b class="num">11,913 ج.م</b>،
+              والمتبقي فاتورة واحدة غير مدفوعة <b class="num">INV/2026/00003 بمبلغ 14,820 ج.م</b> (أمر S00003) لصالح كمبيوتر هاوس.
             </p>
           </section>
 
@@ -726,7 +795,7 @@
                 <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
                 <div>
                   <b>فاتورة كمبيوتر هاوس غير مدفوعة — <span class="num">14,820 ج.م</span></b>
-                  <span>الفاتورة INV/2026/00003 ما زالت مستحقة حتى 27 نوفمبر 2026.</span>
+                  <span>الفاتورة INV/2026/00003 ما زالت مستحقة حتى 29 نوفمبر 2026.</span>
                 </div>
               </div>
               <div class="alert amber">
@@ -736,11 +805,11 @@
                   <span>مسودة فقط: بلا تأكيد وبلا ترحيل وبلا دفع حتى مراجعة لاحقة.</span>
                 </div>
               </div>
-              <div class="alert amber">
-                <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+              <div class="alert blue">
+                <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
                 <div>
-                  <b>فاتورة الهودي مسودة — <span class="num">5,700 ج.م</span></b>
-                  <span>فاتورة مورد الهودي (move 56) باقية مسودة ولم تُرحَّل.</span>
+                  <b>فاتورة الهودي مرحّلة BILL/2026/11/0014 — <span class="num">5,700 ج.م</span></b>
+                  <span>رُحّلت بتاريخ 29 نوفمبر 2026 (5,700 = 5,000 تكلفة + 700 ضريبة)؛ الرصيد الفرعي للهودي أصبح +3,500 ج.م، وفجوة مخزون الهودي البالغة 5,000 ج.م أُغلقت.</span>
                 </div>
               </div>
               <div class="alert red">
@@ -817,17 +886,17 @@
               <a class="module" href="#purchases">
                 <span class="m-ic"><svg class="c-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
                 <b>المشتريات</b>
-                <span class="num">مستحق للموردين 33,560 ج.م</span>
+                <span class="num">مستحق للموردين 50,841.19 ج.م</span>
               </a>
               <a class="module" href="#inventory">
                 <span class="m-ic"><svg class="c-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
                 <b>المخزون</b>
-                <span class="num">329 وحدة — 47,581.49 ج.م</span>
+                <span class="num">360 وحدة — 47,325.72 ج.م</span>
               </a>
               <a class="module" href="#accounting">
                 <span class="m-ic"><svg class="c-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 9.2c-.6-1-1.7-1.4-3-1.4-1.9 0-3.2 1-3.2 2.4 0 3.3 6.4 1.7 6.4 4.6 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg></span>
                 <b>المحاسبة</b>
-                <span class="num">ميزان متوازن 446,438.19</span>
+                <span class="num">ميزان متوازن 571,393.09</span>
               </a>
               <a class="module" href="#hr">
                 <span class="m-ic"><svg class="c-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
@@ -877,21 +946,21 @@
                   <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
                   تقرير المخزون — مفلتر
                 </span>
-                <span class="go num">329 وحدة</span>
+                <span class="go num">360 وحدة</span>
               </a>
               <a href="#report-receivables">
                 <span class="r-ic">
                   <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                   تقرير الذمم — عملاء وموردون
                 </span>
-                <span class="go num">ذمم 14,820 ج.م</span>
+                <span class="go num">ذمم 18,924 ج.م</span>
               </a>
               <a href="#report-purchases">
                 <span class="r-ic">
                   <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
                   تقرير المشتريات — مفلتر
                 </span>
-                <span class="go num">موردون 33,560 ج.م</span>
+                <span class="go num">موردون 50,841.19 ج.م</span>
               </a>
               <a href="#report-payroll">
                 <span class="r-ic">
@@ -909,7 +978,19 @@
         <div id="printBar" role="note">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
           <span>وضع معاينة الطباعة: يُعرض التقرير المفلتر المختار فقط. اطبع من متصفحك (Ctrl+P) أو من قائمة المتصفح، ثم اخرج من هذا الوضع.</span>
-          <button class="fbtn" type="button" id="exitPrint">إنهاء وضع الطباعة</button>
+          <button class="fbtn" type="button" id="exitPrint">إنهاء المعاينة</button>
+        </div>
+
+        <!-- ===== CSV export bar: appears after any Export CSV click with a
+             tappable save link and the file content to copy, for browsers
+             that silently drop automatic downloads ===== -->
+        <div id="csvBar" role="note" data-dyn>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="csvBarText">تم تجهيز ملف التصدير</span>
+          <a class="fbtn csv" id="csvSaveLink" href="#" download>حفظ الملف</a>
+          <button class="fbtn" type="button" id="csvCopyBtn">نسخ محتوى CSV</button>
+          <button class="fbtn" type="button" id="csvCloseBtn">إغلاق</button>
+          <textarea id="csvText" readonly rows="5" aria-label="CSV"></textarea>
         </div>
 
         <!-- ===== Filtered reports ===== -->
@@ -923,7 +1004,7 @@
               كل تقرير بالأسفل فيه فلاتر شغالة (اليوم، العميل، المورد، المنتج/الفئة، الحالة) — أي تغيير في فلتر يحدّث
               الجدول والرسم البياني وبطاقات الملخص وعدد النتائج في نفس اللحظة، مع تصدير CSV وطباعة للنتيجة المفلترة فقط.
               <b style="color:var(--text)">الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026 وليست استعلاماً حياً من Odoo، وكل البيانات تدريبية وليست حقيقية.</b>
-              الأيام المتاحة هي الأيام الموثقة فقط (26 و27 نوفمبر 2026)، والأوامر الأقدم تظهر تحت «قبل المحاكاة» لأن تاريخها غير موثق — لم تُخترع أي تواريخ.
+              الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 نوفمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).
             </p>
           </div>
 
@@ -940,7 +1021,7 @@
                   <option value="all">كل الأيام</option>
                   <option value="d26">26 نوفمبر 2026</option>
                   <option value="d27">27 نوفمبر 2026</option>
-                  <option value="before">قبل المحاكاة (تاريخ غير موثق)</option>
+                  <option value="before">قبل تنفيذ المحاكاة (25–26 نوفمبر 2026)</option>
                 </select>
               </div>
               <div class="f-group">
@@ -950,7 +1031,6 @@
                   <option value="الأمانة">سوبر ماركت الأمانة</option>
                   <option value="كمبيوتر هاوس">كمبيوتر هاوس</option>
                   <option value="عميل اختبار UAT">عميل اختبار UAT</option>
-                  <option value="غير موثّق">غير موثّق (أوامر قديمة مجمعة)</option>
                 </select>
               </div>
               <div class="f-group">
@@ -981,15 +1061,16 @@
               <div class="f-actions">
                 <button class="fbtn clear" type="button" data-clear="report-sales">مسح الفلاتر</button>
                 <button class="fbtn csv" type="button" data-export="sales">تصدير CSV</button>
-                <button class="fbtn print" type="button" data-print="report-sales">طباعة التقرير</button>
+                <button class="fbtn print" type="button" data-print="report-sales">معاينة التقرير</button>
               </div>
             </div>
             <div class="mini-stats">
-              <div class="mstat"><div class="ms-label">إجمالي النتائج المفلترة</div><div class="ms-value num" id="salesTotal">—</div></div>
+              <div class="mstat"><div class="ms-label">إجمالي النتائج المفلترة — مؤكدة فقط</div><div class="ms-value num" id="salesTotal">—</div></div>
               <div class="mstat"><div class="ms-label">المدفوع منها</div><div class="ms-value num" id="salesPaid">—</div></div>
               <div class="mstat"><div class="ms-label">غير المدفوع</div><div class="ms-value num" id="salesUnpaid">—</div></div>
               <div class="mstat"><div class="ms-label">المسودات (UAT)</div><div class="ms-value num" id="salesDraft">—</div></div>
             </div>
+            <p class="uat-line" id="salesUatLine"></p>
             <div class="rchart" id="salesChart" aria-label="رسم المبيعات المفلترة حسب اليوم"></div>
             <div class="table-wrap">
               <table>
@@ -997,7 +1078,7 @@
                 <tbody id="salesBody"></tbody>
               </table>
             </div>
-            <p class="table-note">إجمالي المبيعات التجارية المؤكد عند مسح كل الفلاتر واختيار «مبيعات مؤكدة»: <b class="num">38,433 ج.م (8 أوامر)</b>. الأوامر القديمة قبل المحاكاة لا يوجد لها تفصيل فردي موثق في التقرير النهائي، لذلك تظهر مجمعة (3 أوامر مدفوعة بقيمة محسوبة 11,700 ج.م = الإجمالي المؤكد ناقص البنود المفصلة) وفاتورة INV/2026/00003 منفصلة. مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م بضريبة 0%) سجلات اختبار مؤكدة بتاريخ 27 نوفمبر 2026 وليست جزءاً من إجمالي المبيعات التجارية. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.</p>
+            <p class="table-note">إجمالي المبيعات المؤكد عند مسح كل الفلاتر: <b class="num">38,433 ج.م (8 أوامر مؤكدة فقط)</b>. صف «أوامر قبل تنفيذ المحاكاة» مجمّع بقيمة <b class="num">26,520 ج.م</b> ويضم S00001 (25/11/2026) وS00005 (25/11/2026) وS00016 (26/11/2026) وS00003 لكمبيوتر هاوس (<b class="num">14,820 ج.م</b> — أُنشئ 25/11 وأُكّد 26/11، وفاتورته INV/2026/00003 غير مدفوعة، والمدفوع من الصف 11,700 ج.م). مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م) مستبعدة من الإجمالي وتظهر في سطر منفصل بإجمالي <b class="num">328 ج.م</b>. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.</p>
           </section>
 
           <!-- Purchases report -->
@@ -1042,14 +1123,14 @@
               <div class="f-actions">
                 <button class="fbtn clear" type="button" data-clear="report-purchases">مسح الفلاتر</button>
                 <button class="fbtn csv" type="button" data-export="purchases">تصدير CSV</button>
-                <button class="fbtn print" type="button" data-print="report-purchases">طباعة التقرير</button>
+                <button class="fbtn print" type="button" data-print="report-purchases">معاينة التقرير</button>
               </div>
             </div>
             <div class="mini-stats">
               <div class="mstat"><div class="ms-label">إجمالي النتائج المفلترة</div><div class="ms-value num" id="purchTotal">—</div></div>
               <div class="mstat"><div class="ms-label">المؤكد منها</div><div class="ms-value num" id="purchConfirmed">—</div></div>
               <div class="mstat"><div class="ms-label">مسودات</div><div class="ms-value num" id="purchDraft">—</div></div>
-              <div class="mstat"><div class="ms-label">مستحق الموردين الإجمالي (لقطة)</div><div class="ms-value num">33,560 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">مستحق الموردين الإجمالي (لقطة)</div><div class="ms-value num">50,841.19 <small>ج.م</small></div></div>
             </div>
             <div class="rchart" id="purchChart" aria-label="رسم المشتريات المفلترة حسب اليوم"></div>
             <div class="table-wrap">
@@ -1058,7 +1139,7 @@
                 <tbody id="purchBody"></tbody>
               </table>
             </div>
-            <p class="table-note">كل طلبات الشراء المفصلة في التقرير النهائي من مورد واحد مؤكد: شركة الجملة المتحدة للتوريدات — لذلك لا يظهر أي مورد آخر في الفلتر. الأسس الضريبية مختلفة بين الصفوف كما هو موضح في عمود «أساس المبلغ» (طلب الأحذية والكاب تكلفة 9,900 ج.م قبل الضريبة)، فإجمالي النتائج مجموع حسابي للصفوف الظاهرة بأسسها الموثقة. فاتورة مورد الهودي (move 56) باقية مسودة ولم تُرحَّل.</p>
+            <p class="table-note">كل طلبات الشراء المفصلة في التقرير النهائي من مورد واحد مؤكد: شركة الجملة المتحدة للتوريدات — لذلك لا يظهر أي مورد آخر في الفلتر. الأسس الضريبية مختلفة بين الصفوف كما هو موضح في عمود «أساس المبلغ» (طلب الأحذية والكاب تكلفة 9,900 ج.م قبل الضريبة)، فإجمالي النتائج مجموع حسابي للصفوف الظاهرة بأسسها الموثقة. فاتورة مورد الهودي (move 56) رُحّلت برقم BILL/2026/11/0014 بتاريخ 29 نوفمبر 2026.</p>
           </section>
 
           <!-- Inventory report -->
@@ -1087,15 +1168,16 @@
               <div class="f-actions">
                 <button class="fbtn clear" type="button" data-clear="report-inventory">مسح الفلاتر</button>
                 <button class="fbtn csv" type="button" data-export="inventory">تصدير CSV</button>
-                <button class="fbtn print" type="button" data-print="report-inventory">طباعة التقرير</button>
+                <button class="fbtn print" type="button" data-print="report-inventory">معاينة التقرير</button>
               </div>
             </div>
             <div class="mini-stats">
               <div class="mstat"><div class="ms-label">وحدات النتائج المفلترة</div><div class="ms-value num" id="invUnits">—</div></div>
-              <div class="mstat"><div class="ms-label">إجمالي الوحدات المؤكد</div><div class="ms-value num">329 <small>وحدة</small></div></div>
-              <div class="mstat"><div class="ms-label">قيمة المخزون الإجمالية</div><div class="ms-value num" id="invValue">47,581.49 <small>ج.م</small></div></div>
-              <div class="mstat"><div class="ms-label">تفصيل القيمة حسب المخزن</div><div class="ms-value" style="font-size:14px">غير موثق في التقرير</div></div>
+              <div class="mstat"><div class="ms-label">إجمالي الوحدات المؤكد</div><div class="ms-value num">360 <small>وحدة</small></div></div>
+              <div class="mstat" id="invValueCard"><div class="ms-label">قيمة المخزون الإجمالية</div><div class="ms-value num" id="invValue">47,325.72 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">قيمة المخزون حسب فئة المنتج — 29 نوفمبر 2026</div><div class="ms-value" style="font-size:13.5px; line-height:1.9">خامات <span class="num">6,866.30</span> · تيشرتات <span class="num">4,116.72</span> · إكسسوارات <span class="num">24,682.70</span> · منتجات تجارية <span class="num">11,660.00</span> <small>ج.م</small></div></div>
             </div>
+            <p class="uat-line" id="invFilterNote" style="display:none"></p>
             <div class="rchart" id="invChart" aria-label="رسم المخزون المفلتر حسب المخزن"></div>
             <div class="table-wrap">
               <table>
@@ -1103,7 +1185,7 @@
                 <tbody id="invBody"></tbody>
               </table>
             </div>
-            <p class="table-note">التفصيل المؤكد حسب المخزن: WH/Stock ‏<b class="num">243 وحدة</b> + خامات <b class="num">86</b> (قماش 76 متراً + خيط 10 + علب تغليف 0) = الإجمالي <b class="num">329</b> بقيمة <b class="num">47,581.49 ج.م</b> — القماش يُقاس بالمتر وباقي البنود بالوحدة كما ورد في بيانات المحاكاة. قيمة كل مخزن على حدة غير موثقة في التقرير النهائي، لذلك لا تُقسَّم القيمة الإجمالية على الصفوف ولا تُخترع أرقام لها — عند فلترة مخزن واحد تظهر كميته فقط وتبقى القيمة الإجمالية كما هي في بطاقة الملخص مع هذا التوضيح.</p>
+            <p class="table-note">التفصيل المؤكد حسب المخزن: WH/Stock ‏<b class="num">243 وحدة</b> + خامات <b class="num">86</b> (قماش 76 متراً + خيط 10 + علب تغليف 0) = الإجمالي <b class="num">329 وحدة</b> في لقطة المحاكاة — القماش يُقاس بالمتر وباقي البنود بالوحدة. الإجمالي المؤكد الأحدث بتاريخ 29 نوفمبر 2026: <b class="num">360 وحدة</b> بقيمة <b class="num">47,325.72 ج.م</b> (تقييم المخزون)، وفي دفتر الأستاذ <b class="num">47,325.73 ج.م</b> بفرق تقريب 0.01 — والتيشرتات في دفتر الأستاذ <b class="num">4,116.73 ج.م</b>. قيمة كل مخزن على حدة غير موثقة، فلا تُقسَّم القيمة على الصفوف ولا تُخترع أرقام لها — وعند تفعيل فلتر (مخزن أو فئة) تُخفى بطاقة القيمة ويظهر تنبيه بأن القيمة المعروضة في اللوحة هي الإجمالي غير المفلتر.</p>
           </section>
 
           <!-- Payroll report -->
@@ -1140,7 +1222,7 @@
               <div class="f-actions">
                 <button class="fbtn clear" type="button" data-clear="report-payroll">مسح الفلاتر</button>
                 <button class="fbtn csv" type="button" data-export="payroll">تصدير CSV</button>
-                <button class="fbtn print" type="button" data-print="report-payroll">طباعة التقرير</button>
+                <button class="fbtn print" type="button" data-print="report-payroll">معاينة التقرير</button>
               </div>
             </div>
             <div class="mini-stats">
@@ -1181,7 +1263,8 @@
                   <option value="كمبيوتر هاوس">كمبيوتر هاوس</option>
                   <option value="سوبر ماركت الأمانة">سوبر ماركت الأمانة</option>
                   <option value="عميل اختبار UAT">عميل اختبار UAT</option>
-                  <option value="الموردون — إجمالي مؤكد">الموردون — إجمالي مؤكد</option>
+                  <option value="الموردون — فواتير الموردين">الموردون — فواتير الموردين</option>
+                  <option value="مستحقات أخرى">مستحقات أخرى</option>
                 </select>
               </div>
               <div class="f-group">
@@ -1196,14 +1279,14 @@
               <div class="f-actions">
                 <button class="fbtn clear" type="button" data-clear="report-receivables">مسح الفلاتر</button>
                 <button class="fbtn csv" type="button" data-export="receivables">تصدير CSV</button>
-                <button class="fbtn print" type="button" data-print="report-receivables">طباعة التقرير</button>
+                <button class="fbtn print" type="button" data-print="report-receivables">معاينة التقرير</button>
               </div>
             </div>
             <div class="mini-stats">
               <div class="mstat"><div class="ms-label">ذمم مدينة مفلترة (عملاء)</div><div class="ms-value num" id="recCustomers">—</div></div>
               <div class="mstat"><div class="ms-label">ذمم دائنة مفلترة (موردون)</div><div class="ms-value num" id="recSuppliers">—</div></div>
-              <div class="mstat"><div class="ms-label">إجمالي ذمم العملاء المؤكد</div><div class="ms-value num">14,820 <small>ج.م</small></div></div>
-              <div class="mstat"><div class="ms-label">إجمالي ذمم الموردين المؤكد</div><div class="ms-value num">33,560 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">إجمالي ذمم العملاء المؤكد</div><div class="ms-value num">18,924 <small>ج.م</small></div></div>
+              <div class="mstat"><div class="ms-label">إجمالي ذمم الموردين المؤكد</div><div class="ms-value num">50,841.19 <small>ج.م</small></div></div>
             </div>
             <div class="rchart" id="recChart" aria-label="رسم الذمم المفلترة حسب الطرف"></div>
             <div class="table-wrap">
@@ -1212,12 +1295,12 @@
                 <tbody id="recBody"></tbody>
               </table>
             </div>
-            <p class="table-note">ذمم العملاء المؤكدة كلها في فاتورة واحدة غير مدفوعة: INV/2026/00003 لصالح كمبيوتر هاوس (14,820 ج.م)؛ طلبات الأمانة مدفوعة بالكامل فمستحقها صفر، ومسودات عميل اختبار UAT غير مرحّلة فلا تنشئ مستحقاً. ذمم الموردين مؤكدة كإجمالي واحد (33,560 ج.م — حساب 220100) دون تفصيل فردي موثق لكل مورد، لذلك تظهر كصف إجمالي واحد ولا تُنسب كلها لمورد بعينه.</p>
+            <p class="table-note">ذمم العملاء المؤكدة ثلاث فواتير غير مدفوعة: INV/2026/00003 لكمبيوتر هاوس (14,820 ج.م) وINV/2026/00009 ‏(3,990 ج.م) وINV/2026/00010 ‏(114 ج.م) — إجماليها 18,924 ج.م؛ وطلبات الأمانة مدفوعة بالكامل فمستحقها صفر. ذمم الموردين (حساب 220100) إجماليها المؤكد 50,841.19 ج.م، ويُعرض صف «مستحقات أخرى» بقيمة 500 ج.م — فاتورة مصروف أحمد سامي BILL/2026/11/0004 — حتى يكتمل تفصيل الذمم الدائنة إلى الإجمالي المؤكد كما في تفصيل الذمم بالأسفل.</p>
             <div style="margin-top:12px; background:var(--panel-soft); border:1px solid var(--line-soft); border-radius:11px; padding:12px 14px">
-              <b style="font-size:14px">تفصيل أعمار الذمم المؤكد (لقطة 27 نوفمبر 2026)</b>
+              <b style="font-size:14px">تفصيل الذمم المؤكد (لقطة 29 نوفمبر 2026)</b>
               <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-top:9px; font-size:13.5px">
-                <div><span style="color:var(--muted)">ذمم عملاء — مدينة:</span><br />فاتورة INV/2026/00003 (كمبيوتر هاوس) فقط — <b class="num">14,820 ج.م</b></div>
-                <div><span style="color:var(--muted)">ذمم موردين — دائنة:</span><br /><span class="num">10,260</span> + <span class="num">22,800</span> + مصروف <span class="num">500</span> (BILL/2026/11/0004) = <b class="num">33,560 ج.م</b></div>
+                <div><span style="color:var(--muted)">ذمم عملاء — مدينة:</span><br />INV/2026/00003 (كمبيوتر هاوس) <span class="num">14,820</span> + INV/2026/00009 <span class="num">3,990</span> + INV/2026/00010 <span class="num">114</span> = <b class="num">18,924 ج.م</b></div>
+                <div><span style="color:var(--muted)">ذمم موردين — دائنة:</span><br />فواتير موردين <span class="num">33,060</span> (10,260 + 22,800) + BILL/2026/11/0013 <span class="num">10,213.19</span> + فواتير UAT <span class="num">1,368</span> + BILL/2026/11/0014 <span class="num">5,700</span> + مستحقات أخرى <span class="num">500</span> (BILL/2026/11/0004 — فاتورة مصروف أحمد سامي) = <b class="num">50,841.19 ج.م</b></div>
               </div>
             </div>
           </section>
@@ -1227,7 +1310,7 @@
         <section class="panel" id="new-phase" aria-label="المرحلة الجديدة بعد المحاكاة" style="margin-bottom:14px">
           <div class="panel-head">
             <h2>المرحلة الجديدة بعد المحاكاة</h2>
-            <span class="status conf">جارية — محدّث بتاريخ 28 نوفمبر 2026</span>
+            <span class="status paid">مكتملة — 28 نوفمبر 2026</span>
           </div>
           <p style="margin:6px 0 12px; color:var(--muted); font-size:13.5px">
             المحاكاة الستة أيام مغلقة وتقريرها النهائي مسلّم بأرقامه المؤكدة أعلاه ولا تتغير. النشاط التالي مرحلة جديدة منفصلة بأمر المالك بتاريخ 27 نوفمبر 2026 — وقد نُفّذت واعتُمدت، وكل الأرقام أدناه مؤكدة بفحوصات قراءة فقط مستقلة من Odoo (VERIFIED AFTER TESTING)، وكل البيانات تدريبية.
@@ -1330,7 +1413,7 @@
             </div>
           </div>
           <p class="table-note">
-            أرقام لقطة المحاكاة في باقي اللوحة (المبيعات والمخزون والبنك والذمم والدائنون وميزان المراجعة) تبقى كما هي — لقطة 27 نوفمبر 2026 قبل اختبارات UAT — ولا تحل أرقام هذه المرحلة محلها.
+            بنود المحاكاة التفصيلية تبقى موثقة كما هي في تقريرها النهائي، وقد حُدّثت المؤشرات الرئيسية وأرقام البنك والمخزون والذمم وميزان المراجعة أعلى اللوحة إلى اللقطة المؤكدة بتاريخ 29 نوفمبر 2026 بعد ترحيل فاتورة الهودي BILL/2026/11/0014.
           </p>
         </section>
 
@@ -1370,7 +1453,7 @@
 
         <footer class="foot">
           <b>Smart ERP System</b> — لوحة تحكم شركة <b>Salah og (Training)</b> على Odoo.<br />
-          البيانات لقطة مؤكدة بتاريخ 27 نوفمبر 2026 من التقرير النهائي للمحاكاة — ليست مزامنة حية مع Odoo، وكل البيانات تدريبية وليست حقيقية.
+          البيانات لقطة مؤكدة بتاريخ 29 نوفمبر 2026 من التقرير النهائي للمحاكاة — ليست مزامنة حية مع Odoo، وكل البيانات تدريبية وليست حقيقية.
         </footer>
       </main>
     </div>
@@ -1436,7 +1519,8 @@
           paid: { label: 'مدفوعة', cls: 'paid' },
           unpaid: { label: 'غير مدفوعة', cls: 'unpaid' },
           draft: { label: 'مسودة', cls: 'draft' },
-          confirmed: { label: 'مؤكدة', cls: 'conf' }
+          confirmed: { label: 'مؤكدة', cls: 'conf' },
+          mixed: { label: 'مدفوعة جزئياً', cls: 'conf' }
         };
         function statusPill(st) {
           var s = STATUS[st] || { label: st, cls: 'conf' };
@@ -1469,6 +1553,7 @@
           });
           return order.map(function (k) { return map[k]; });
         }
+        var csvState = { url: null, text: '' };
         function downloadCSV(filename, headers, rows) {
           var lines = [headers.join(',')];
           rows.forEach(function (r) {
@@ -1477,14 +1562,65 @@
               return '"' + s.replace(/"/g, '""') + '"';
             }).join(','));
           });
-          var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+          var text = '\ufeff' + lines.join('\r\n');
+          csvState.text = text;
+          var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+          if (csvState.url) { URL.revokeObjectURL(csvState.url); csvState.url = null; }
           var url = URL.createObjectURL(blob);
+          csvState.url = url;
+          /* Automatic download attempt — works in regular browsers. Some
+             in-app browsers (e.g. a chat app's built-in viewer) silently drop
+             programmatic downloads, so the export bar below is always shown
+             too: it carries a real save link the user taps himself, plus the
+             full CSV text to copy as a fallback that works everywhere. */
           var a = document.createElement('a');
           a.href = url; a.download = filename;
           document.body.appendChild(a); a.click();
           document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+          showCsvBar(filename, url);
         }
+        function showCsvBar(filename, url) {
+          var bar = $('csvBar'); if (!bar) return;
+          var link = $('csvSaveLink');
+          if (link) { link.href = url; link.setAttribute('download', filename); link.textContent = tr('حفظ الملف'); }
+          var msg = $('csvBarText');
+          if (msg) msg.textContent = tr('تم تجهيز ملف التصدير') + ' (' + filename + ') — ' + tr('اضغط «حفظ الملف» لتنزيله، أو انسخ محتواه من المربع بالأسفل والصقه في Excel.');
+          var ta = $('csvText'); if (ta) ta.value = csvState.text;
+          var copyBtn = $('csvCopyBtn'); if (copyBtn) copyBtn.textContent = tr('نسخ محتوى CSV');
+          var closeBtn = $('csvCloseBtn'); if (closeBtn) closeBtn.textContent = tr('إغلاق');
+          bar.classList.add('show');
+          bar.scrollIntoView({ block: 'start' });
+        }
+        function hideCsvBar() {
+          var bar = $('csvBar'); if (bar) bar.classList.remove('show');
+          if (csvState.url) { URL.revokeObjectURL(csvState.url); csvState.url = null; }
+        }
+        var csvCopyBtnEl = $('csvCopyBtn');
+        if (csvCopyBtnEl) {
+          csvCopyBtnEl.addEventListener('click', function () {
+            var btn = csvCopyBtnEl;
+            function done() {
+              btn.textContent = tr('تم النسخ');
+              setTimeout(function () { btn.textContent = tr('نسخ محتوى CSV'); }, 1800);
+            }
+            function fallback() {
+              var ta = $('csvText');
+              if (!ta) return;
+              ta.focus(); ta.select();
+              var ok = false;
+              try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+              if (ok) done();
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(csvState.text).then(done, fallback);
+            } else { fallback(); }
+          });
+        }
+        var csvCloseBtnEl = $('csvCloseBtn');
+        if (csvCloseBtnEl) csvCloseBtnEl.addEventListener('click', hideCsvBar);
+        document.querySelectorAll('[data-setlang]').forEach(function (b) {
+          b.addEventListener('click', hideCsvBar);
+        });
 
         /* ---------- Data: confirmed snapshot only ---------- */
         var SUPPLIER = 'شركة الجملة المتحدة للتوريدات';
@@ -1493,8 +1629,7 @@
           { ref: 'S00019', date: 'd26', dateLabel: '26 نوفمبر 2026', customer: 'كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 4902, status: 'paid', count: 1, kind: 'commercial' },
           { ref: 'S00020', date: 'd26', dateLabel: '26 نوفمبر 2026', customer: 'الأمانة', category: 'غير مفصّل بالمنتج', amount: 285, status: 'paid', count: 1, kind: 'commercial' },
           { ref: 'S00022', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'الأمانة', category: 'هودي', amount: 1026, status: 'paid', count: 1, kind: 'commercial' },
-          { ref: 'INV/2026/00003', date: 'before', dateLabel: 'قبل المحاكاة — تاريخ غير موثق', customer: 'كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 14820, status: 'unpaid', count: 1, kind: 'commercial' },
-          { ref: 'أوامر قديمة مجمعة (3 أوامر)', date: 'before', dateLabel: 'قبل المحاكاة — تاريخ غير موثق', customer: 'غير موثّق', category: 'غير مفصّل بالمنتج', amount: 11700, status: 'paid', count: 3, kind: 'commercial' },
+          { ref: 'أوامر قبل تنفيذ المحاكاة (4 أوامر)', date: 'before', dateLabel: '25–26 نوفمبر 2026', customer: 'الأمانة + كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 26520, status: 'mixed', paidPart: 11700, unpaidPart: 14820, count: 4, kind: 'commercial' },
           { ref: 'مسودة UAT رقم 67', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 114, status: 'draft', count: 1, kind: 'uat' },
           { ref: 'مسودة UAT رقم 68', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 114, status: 'draft', count: 1, kind: 'uat' },
           { ref: 'مسودة UAT رقم 71', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 100, status: 'draft', count: 1, kind: 'uat' }
@@ -1502,7 +1637,7 @@
         var purchData = [
           { ref: 'P00015', date: 'd26', dateLabel: '26 نوفمبر 2026', supplier: SUPPLIER, category: 'غير مفصّل بالمنتج', amount: 12540, basis: 'كما في التقرير (شامل الضريبة)', status: 'confirmed' },
           { ref: 'طلب الأحذية والكاب', date: 'd26', dateLabel: '26 نوفمبر 2026', supplier: SUPPLIER, category: 'أحذية وإكسسوارات', amount: 9900, basis: 'تكلفة قبل الضريبة (+ ضريبة)', status: 'confirmed' },
-          { ref: 'P00017 — هودي', date: 'd27', dateLabel: '27 نوفمبر 2026', supplier: SUPPLIER, category: 'هودي', amount: 5700, basis: 'شامل الضريبة — فاتورة مورد مسودة (move 56)', status: 'draft' }
+          { ref: 'P00017 — هودي', date: 'd27', dateLabel: '27 نوفمبر 2026', supplier: SUPPLIER, category: 'هودي', amount: 5700, basis: 'شامل الضريبة — فاتورة مورد مرحّلة BILL/2026/11/0014', status: 'confirmed' }
         ];
         var invData = [
           { warehouse: 'WH/Stock — المخزن الرئيسي', category: 'منتجات جاهزة', item: 'منتجات جاهزة (إجمالي المخزن)', units: 243 },
@@ -1517,8 +1652,9 @@
         var recData = [
           { type: 'customer', typeLabel: 'عميل', party: 'كمبيوتر هاوس', ref: 'INV/2026/00003', amount: 14820, status: 'unpaid' },
           { type: 'customer', typeLabel: 'عميل', party: 'سوبر ماركت الأمانة', ref: 'S00018 + S00020 + S00022', amount: 0, status: 'paid' },
-          { type: 'customer', typeLabel: 'عميل', party: 'عميل اختبار UAT', ref: 'مسودات 67 / 68 / 71', amount: 0, status: 'draft' },
-          { type: 'supplier', typeLabel: 'مورد', party: 'الموردون — إجمالي مؤكد', ref: 'حساب 220100', amount: 33560, status: 'unpaid' }
+          { type: 'customer', typeLabel: 'عميل', party: 'عميل اختبار UAT', ref: 'INV/2026/00009 + INV/2026/00010', amount: 4104, status: 'unpaid' },
+          { type: 'supplier', typeLabel: 'مورد', party: 'الموردون — فواتير الموردين', ref: 'حساب 220100', amount: 50341.19, status: 'unpaid' },
+          { type: 'supplier', typeLabel: 'مورد', party: 'مستحقات أخرى', ref: 'BILL/2026/11/0004 — فاتورة مصروف أحمد سامي', amount: 500, status: 'unpaid' }
         ];
 
         /* ---------- Sales ---------- */
@@ -1533,11 +1669,17 @@
           var rows = filteredSales();
           var total = 0, paid = 0, unpaid = 0, draft = 0, orders = 0;
           rows.forEach(function (r) {
-            total += r.amount; orders += r.count;
-            if (r.status === 'paid') paid += r.amount;
-            if (r.status === 'unpaid') unpaid += r.amount;
-            if (r.status === 'draft') draft += r.amount;
+            orders += r.count;
+            if (r.status === 'draft') { draft += r.amount; return; }
+            total += r.amount;
+            if (r.paidPart !== undefined) { paid += r.paidPart; unpaid += r.unpaidPart; }
+            else if (r.status === 'paid') paid += r.amount;
+            else if (r.status === 'unpaid') unpaid += r.amount;
           });
+          var uatLine = $('salesUatLine');
+          if (uatLine) {
+            uatLine.innerHTML = tr('مسودات UAT') + ': <b class="num">' + fmt(draft) + ' ' + egp() + '</b> — ' + tr('مستبعدة من الإجمالي — سجلات اختبار فقط');
+          }
           $('salesTotal').innerHTML = fmt(total) + ' <small>' + egp() + '</small>';
           $('salesPaid').innerHTML = fmt(paid) + ' <small>' + egp() + '</small>';
           $('salesUnpaid').innerHTML = fmt(unpaid) + ' <small>' + egp() + '</small>';
@@ -1593,6 +1735,16 @@
           var units = 0;
           rows.forEach(function (r) { units += r.units; });
           $('invUnits').innerHTML = fmt(units) + ' <small>' + unitWord() + '</small>';
+          var filterActive = ($('iWarehouse').value !== 'all' || $('iCategory').value !== 'all');
+          var valueCard = $('invValueCard');
+          if (valueCard) valueCard.style.display = filterActive ? 'none' : '';
+          var filterNote = $('invFilterNote');
+          if (filterNote) {
+            filterNote.style.display = filterActive ? '' : 'none';
+            if (filterActive) {
+              filterNote.innerHTML = tr('تنبيه التصفية: بطاقة قيمة المخزون مخفية أثناء التصفية — القيمة الإجمالية المعروضة في اللوحة (47,325.72 ج.م) هي الإجمالي غير المفلتر لكل المخزون، ولا توجد قيمة موثقة للمخزن أو الفئة المفلترة على حدة.');
+            }
+          }
           $('invCount').textContent = countText(rows.length, invData.length);
           $('invBody').innerHTML = rows.length ? rows.map(function (r) {
             return '<tr><td>' + esc(tr(r.warehouse)) + '</td><td>' + esc(tr(r.category)) + '</td><td>' + esc(tr(r.item)) + '</td><td class="num">' + fmt(r.units) + '</td></tr>';
@@ -1683,8 +1835,13 @@
           btn.addEventListener('click', function () {
             var kind = btn.getAttribute('data-export');
             if (kind === 'sales') {
-              downloadCSV('sales-report-filtered.csv', ['الرقم', 'التاريخ', 'العميل', 'الفئة', 'المبلغ (ج.م)', 'الحالة'].map(tr),
-                filteredSales().map(function (r) { return [tr(r.ref), tr(r.dateLabel), tr(r.customer), tr(r.category), r.amount, tr(STATUS[r.status].label)]; }));
+              var sRows = filteredSales();
+              var sCsv = sRows.map(function (r) { return [tr(r.ref), tr(r.dateLabel), tr(r.customer), tr(r.category), r.amount, tr(STATUS[r.status].label)]; });
+              var cTot = 0, dTot = 0;
+              sRows.forEach(function (r) { if (r.status === 'draft') dTot += r.amount; else cTot += r.amount; });
+              sCsv.push([tr('الإجمالي — أوامر مؤكدة فقط'), '', '', '', cTot, '']);
+              sCsv.push([tr('مسودات UAT (مستبعدة من الإجمالي)'), '', '', '', dTot, '']);
+              downloadCSV('sales-report-filtered.csv', ['الرقم', 'التاريخ', 'العميل', 'الفئة', 'المبلغ (ج.م)', 'الحالة'].map(tr), sCsv);
             } else if (kind === 'purchases') {
               downloadCSV('purchases-report-filtered.csv', ['الرقم', 'التاريخ', 'المورد', 'الفئة', 'المبلغ (ج.م)', 'أساس المبلغ', 'الحالة'].map(tr),
                 filteredPurchases().map(function (r) { return [tr(r.ref), tr(r.dateLabel), tr(r.supplier), tr(r.category), r.amount, tr(r.basis), tr(STATUS[r.status].label)]; }));
@@ -1744,7 +1901,7 @@
           'التقارير المفلترة': 'Filtered Reports',
           'المرحلة الجديدة': 'New Phase',
           'الإعدادات': 'Settings',
-          'بيانات محاكاة تدريبية على Odoo — لقطة مؤكدة بتاريخ 27 نوفمبر 2026.': 'Training simulation data on Odoo — confirmed snapshot dated 27 November 2026.',
+          'بيانات محاكاة تدريبية على Odoo — لقطة مؤكدة بتاريخ 29 نوفمبر 2026.': 'Training simulation data on Odoo — confirmed snapshot dated 29 November 2026.',
           'بيانات تدريبية — ليست حقيقية': 'Training data — not real',
           'مؤسستك ... أكثر ذكاءً مع': 'Your business… smarter with',
           'نظام تخطيط موارد المؤسسات الذكي — شركة Salah og (Training) على Odoo': 'Smart Enterprise Resource Planning — Salah og (Training) company on Odoo',
@@ -1753,17 +1910,18 @@
           'تنبيه مصدر البيانات:': 'Data source notice:',
           'كل الأرقام في هذه اللوحة لقطة مؤكدة بتاريخ': 'All figures in this dashboard are a confirmed snapshot dated',
           '27 نوفمبر 2026': '27 November 2026',
+          '29 نوفمبر 2026': '29 November 2026',
           'من التقرير النهائي لمحاكاة شركة Salah og (Training) على Odoo — وهي': 'from the final report of the Salah og (Training) simulation on Odoo — and they are',
           'ليست مزامنة حية': 'not a live sync',
           'مع Odoo، و': 'with Odoo, and ',
           'كل البيانات تدريبية وليست حقيقية': 'all data is training data, not real',
           '(لا أموال ولا عمليات حقيقية).': '(no real money or real transactions).',
-          'آخر تحديث للبيانات: 27 نوفمبر 2026': 'Last data update: 27 November 2026',
+          'آخر تحديث للبيانات: 29 نوفمبر 2026': 'Last data update: 29 November 2026',
           '— أي نشاط جديد لا يُضاف إلى هذا البرنامج إلا بعد التحقق منه وقراءته من Odoo فقط، ولا تُعرض أي أرقام غير مؤكدة.': '— Any new activity is added to this system only after it has been verified and read from Odoo, and no unconfirmed figures are shown.',
           'إجمالي المبيعات': 'Total Sales',
           'ج.م': 'EGP',
           '11 أمراً مؤكداً — كلها مفوترة': '11 confirmed orders — all invoiced',
-          '38,433 محاكاة + 3,990 اختبار D2 + 23,085 خطة رفع المبيعات والأرباح': '38,433 simulation + 3,990 D2 test + 23,085 sales & profit growth plan',
+          '26,520 أوامر أساسية قبل المحاكاة + 11,913 منفذة أثناء المحاكاة + 3,990 اختبار D2 + 23,085 خطة رفع المبيعات والأرباح': '26,520 base orders before the simulation + 11,913 executed during the simulation + 3,990 D2 test + 23,085 sales & profit growth plan',
           '8 محاكاة + 1 اختبار D2 + 2 خطة جديدة — كلها مؤكدة ومفوترة': '8 simulation + 1 D2 test + 2 new plan orders — all confirmed and invoiced',
           'إجمالي الأرباح': 'Total Profit',
           'ربح المحاكاة — مبيعاتها': 'Simulation profit — its sales',
@@ -1774,6 +1932,7 @@
           '23,613 ج.م': 'EGP 23,613',
           'العملاء — ذمم مدينة': 'Customers — Receivables',
           'فاتورة واحدة': 'One invoice',
+          'ثلاث فواتير': 'Three invoices',
           'غير مدفوعة': 'Unpaid',
           'مدفوعة': 'Paid',
           'ميزان المراجعة': 'Trial Balance',
@@ -1781,9 +1940,9 @@
           'وحدة': 'units',
           'بقيمة': 'valued at',
           'البنك — حساب 160100': 'Bank — Account 160100',
-          'الرصيد النهائي المؤكد بعد المطابقات': 'Final confirmed balance after reconciliations',
+          'رصيد دفتر الأستاذ — شاشة المطابقة 26,740.50 ج.م، والفرق 10,000 ج.م قيد رأس المال الافتتاحي التدريبي MISC/2026/11/0001': 'General ledger balance — the reconciliation screen shows EGP 26,740.50, and the EGP 10,000 difference is the opening training capital entry MISC/2026/11/0001',
           'مستحق للموردين': 'Due to Suppliers',
-          'ذمم دائنة مؤكدة في نهاية المحاكاة': 'Confirmed payables at the end of the simulation',
+          'ذمم دائنة مؤكدة — لقطة 29 نوفمبر 2026': 'Confirmed payables — snapshot 29 November 2026',
           'المبيعات الشهرية — نوفمبر 2026': 'Monthly Sales — November 2026',
           'المبيعات الشهرية': 'Monthly Sales',
           'تراكم مبيعات المحاكاة داخل الشهر': 'Cumulative simulation sales within the month',
@@ -1803,7 +1962,7 @@
           'هودي —': 'Hoodies —',
           '900 ج.م': 'EGP 900',
           'آخر الطلبات': 'Latest Orders',
-          'أحدث أوامر البيع المؤكدة بالاسم في التقرير النهائي': 'Latest sales orders confirmed by name in the final report',
+          'كل أوامر البيع المؤكدة — 11 أمراً': 'All confirmed sales orders — 11 orders',
           'رقم الطلب': 'Order No.',
           'العميل': 'Customer',
           'المبلغ (ج.م)': 'Amount (EGP)',
@@ -1811,7 +1970,7 @@
           'الأمانة': 'Al-Amana',
           'كمبيوتر هاوس': 'Computer House',
           'الإجمالي المؤكد:': 'Confirmed total:',
-          '8 أوامر بيع بإجمالي 38,433 ج.م': '8 sales orders totaling EGP 38,433',
+          '11 أمر بيع بإجمالي 65,508 ج.م': '11 sales orders totaling EGP 65,508',
           '— المدفوع': '— collected',
           '، والمتبقي فاتورة واحدة غير مدفوعة': ', with one unpaid invoice remaining',
           'INV/2026/00003 بمبلغ 14,820 ج.م': 'INV/2026/00003 for EGP 14,820',
@@ -1820,13 +1979,13 @@
           'بنود مفتوحة مؤكدة فقط': 'Confirmed open items only',
           'فاتورة كمبيوتر هاوس غير مدفوعة —': 'Computer House invoice unpaid —',
           '14,820 ج.م': 'EGP 14,820',
-          'الفاتورة INV/2026/00003 ما زالت مستحقة حتى 27 نوفمبر 2026.': 'Invoice INV/2026/00003 is still outstanding as of 27 November 2026.',
+          'الفاتورة INV/2026/00003 ما زالت مستحقة حتى 29 نوفمبر 2026.': 'Invoice INV/2026/00003 is still outstanding as of 29 November 2026.',
           'قسيمة محمد هشام (ديسمبر) مسودة —': 'Mohamed Hesham payslip (December) is a draft —',
           '8,387.50 ج.م': 'EGP 8,387.50',
           'مسودة فقط: بلا تأكيد وبلا ترحيل وبلا دفع حتى مراجعة لاحقة.': 'Draft only: not confirmed, posted, or paid pending a later review.',
-          'فاتورة الهودي مسودة —': 'Hoodie bill is a draft —',
+          'فاتورة الهودي مرحّلة BILL/2026/11/0014 —': 'Hoodie bill posted BILL/2026/11/0014 —',
           '5,700 ج.م': 'EGP 5,700',
-          'فاتورة مورد الهودي (move 56) باقية مسودة ولم تُرحَّل.': 'The hoodie vendor bill (move 56) remains a draft and has not been posted.',
+          'رُحّلت بتاريخ 29 نوفمبر 2026 (5,700 = 5,000 تكلفة + 700 ضريبة)؛ الرصيد الفرعي للهودي أصبح +3,500 ج.م، وفجوة مخزون الهودي البالغة 5,000 ج.م أُغلقت.': 'Posted on 29 November 2026 (5,700 = 5,000 cost + 700 VAT); the hoodie sub-balance is now +EGP 3,500, and the EGP 5,000 hoodie inventory gap is closed.',
           'تنبيه مخزون منخفض: علب التغليف —': 'Low stock alert: packaging boxes —',
           'رصيد علب التغليف في مخازن الخامات صفر في لقطة 27 نوفمبر 2026 — بند نافد يحتاج إعادة طلب عند استئناف النشاط.': 'The packaging boxes balance in the raw material warehouses is zero in the 27 November 2026 snapshot — an out-of-stock item that needs reordering when activity resumes.',
           'المطابقة النهائية — 30 نوفمبر 2026': 'Final reconciliation — 30 November 2026',
@@ -1849,9 +2008,9 @@
           'الوحدات الرئيسية': 'Main Modules',
           'ملخص مؤكد لكل وحدة — حيثما توفر': 'Confirmed summary for each module — where available',
           '8 أوامر — 38,433 ج.م': '8 orders — EGP 38,433',
-          'مستحق للموردين 33,560 ج.م': 'Due to suppliers EGP 33,560',
-          '329 وحدة — 47,581.49 ج.م': '329 units — EGP 47,581.49',
-          'ميزان متوازن 446,438.19': 'Balanced trial balance 446,438.19',
+          'مستحق للموردين 50,841.19 ج.م': 'Due to suppliers EGP 50,841.19',
+          '360 وحدة — 47,325.72 ج.م': '360 units — EGP 47,325.72',
+          'ميزان متوازن 571,393.09': 'Balanced trial balance 571,393.09',
           'قسيمة محمد هشام مسودة 8,387.50 ج.م': 'Mohamed Hesham payslip draft EGP 8,387.50',
           'لا توجد بيانات مؤكدة': 'No confirmed data',
           'لا توجد بيانات في هذه اللقطة': 'No data in this snapshot',
@@ -1862,22 +2021,23 @@
           'ربح 7,158.42 ج.م': 'Profit EGP 7,158.42',
           'تقرير المخزون — مفلتر': 'Inventory Report — Filtered',
           '329 وحدة': '329 units',
+          '360 وحدة': '360 units',
           'تقرير الذمم — عملاء وموردون': 'Receivables Report — Customers & Suppliers',
-          'ذمم 14,820 ج.م': 'Receivables EGP 14,820',
+          'ذمم 18,924 ج.م': 'Receivables EGP 18,924',
           'تقرير المشتريات — مفلتر': 'Purchases Report — Filtered',
-          'موردون 33,560 ج.م': 'Suppliers EGP 33,560',
+          'موردون 50,841.19 ج.م': 'Suppliers EGP 50,841.19',
           'تقرير الرواتب — مفلتر': 'Payroll Report — Filtered',
           'موظفان موثقان': 'Two documented employees',
           'المصدر الوحيد للأرقام: التقرير النهائي لمحاكاة الأيام الستة (27 نوفمبر 2026) — أي قسم بلا رقم مؤكد يظهر «لا توجد بيانات» بدل أي تقدير.': 'The sole source of the figures: the final report of the six-day simulation (27 November 2026) — any section without a confirmed figure shows "No data" instead of any estimate.',
           'فلاتر حقيقية تعيد حساب الجدول والرسم والإجماليات فوراً': 'Real filters that instantly recalculate the table, chart, and totals',
           'كل تقرير بالأسفل فيه فلاتر شغالة (اليوم، العميل، المورد، المنتج/الفئة، الحالة) — أي تغيير في فلتر يحدّث الجدول والرسم البياني وبطاقات الملخص وعدد النتائج في نفس اللحظة، مع تصدير CSV وطباعة للنتيجة المفلترة فقط.': 'Every report below has working filters (day, customer, supplier, product/category, status) — any filter change instantly updates the table, chart, summary cards, and result count, with CSV export and printing of the filtered result only.',
           'الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026 وليست استعلاماً حياً من Odoo، وكل البيانات تدريبية وليست حقيقية.': 'The filters run on the confirmed snapshot dated 27 November 2026, not a live query from Odoo, and all data is training data, not real.',
-          'الأيام المتاحة هي الأيام الموثقة فقط (26 و27 نوفمبر 2026)، والأوامر الأقدم تظهر تحت «قبل المحاكاة» لأن تاريخها غير موثق — لم تُخترع أي تواريخ.': 'The available days are only the documented days (26 and 27 November 2026); older orders appear under "Before the simulation" because their dates are undocumented — no dates were invented.',
+          'الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 نوفمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).': 'The available days are only the documented days (25, 26 and 27 November 2026); the older orders are grouped under "Before the simulation" with their real dates documented from Odoo (25–26 November 2026).',
           'تقرير المبيعات': 'Sales Report',
           'اليوم / التاريخ': 'Day / Date',
           'كل الأيام': 'All days',
           '26 نوفمبر 2026': '26 November 2026',
-          'قبل المحاكاة (تاريخ غير موثق)': 'Before the simulation (undocumented date)',
+          'قبل تنفيذ المحاكاة (25–26 نوفمبر 2026)': 'Before the simulation (25–26 November 2026)',
           'كل العملاء': 'All customers',
           'سوبر ماركت الأمانة': 'Al-Amana Supermarket',
           'عميل اختبار UAT': 'UAT Test Customer',
@@ -1896,18 +2056,21 @@
           'اختبار UAT (مسودات)': 'UAT test (drafts)',
           'مسح الفلاتر': 'Clear filters',
           'تصدير CSV': 'Export CSV',
-          'طباعة التقرير': 'Print report',
+          'معاينة التقرير': 'Preview report',
           'وضع معاينة الطباعة: يُعرض التقرير المفلتر المختار فقط. اطبع من متصفحك (Ctrl+P) أو من قائمة المتصفح، ثم اخرج من هذا الوضع.': 'Print preview mode: only the selected filtered report is shown. Print from your browser (Ctrl+P) or from the browser menu, then exit this mode.',
-          'إنهاء وضع الطباعة': 'Exit print mode',
+          'إنهاء المعاينة': 'Exit preview',
           'إجمالي النتائج المفلترة': 'Total of filtered results',
           'غير المدفوع': 'Unpaid amount',
           'المسودات (UAT)': 'Drafts (UAT)',
           'الرقم': 'Ref.',
           'التاريخ': 'Date',
           'الفئة': 'Category',
-          'إجمالي المبيعات التجارية المؤكد عند مسح كل الفلاتر واختيار «مبيعات مؤكدة»:': 'Confirmed total commercial sales when all filters are cleared and "Confirmed sales" is selected:',
-          '38,433 ج.م (8 أوامر)': 'EGP 38,433 (8 orders)',
-          '. الأوامر القديمة قبل المحاكاة لا يوجد لها تفصيل فردي موثق في التقرير النهائي، لذلك تظهر مجمعة (3 أوامر مدفوعة بقيمة محسوبة 11,700 ج.م = الإجمالي المؤكد ناقص البنود المفصلة) وفاتورة INV/2026/00003 منفصلة. مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م بضريبة 0%) سجلات اختبار مؤكدة بتاريخ 27 نوفمبر 2026 وليست جزءاً من إجمالي المبيعات التجارية. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.': '. Older pre-simulation orders have no documented individual breakdown in the final report, so they appear grouped (3 paid orders with a calculated value of EGP 11,700 = the confirmed total minus the itemized entries), with invoice INV/2026/00003 shown separately. The UAT test drafts (67 and 68 at EGP 114, and 71 at EGP 100 with 0% tax) are confirmed test records dated 27 November 2026 and are not part of the total commercial sales. The final report does not itemize the product of each order except for hoodie S00022.',
+          'إجمالي المبيعات المؤكد عند مسح كل الفلاتر:': 'Confirmed sales total with all filters cleared:',
+          '38,433 ج.م (8 أوامر مؤكدة فقط)': 'EGP 38,433 (8 confirmed orders only)',
+          '. صف «أوامر قبل تنفيذ المحاكاة» مجمّع بقيمة': '. The "Orders before the simulation" row is grouped at',
+          'ويضم S00001 (25/11/2026) وS00005 (25/11/2026) وS00016 (26/11/2026) وS00003 لكمبيوتر هاوس (': 'and includes S00001 (25/11/2026), S00005 (25/11/2026), S00016 (26/11/2026) and S00003 for Computer House (',
+          '— أُنشئ 25/11 وأُكّد 26/11، وفاتورته INV/2026/00003 غير مدفوعة، والمدفوع من الصف 11,700 ج.م). مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م) مستبعدة من الإجمالي وتظهر في سطر منفصل بإجمالي': '— created on 25/11 and confirmed on 26/11, and its invoice INV/2026/00003 is unpaid, while the paid part of the row is EGP 11,700). UAT test drafts (67 and 68 at EGP 114, and 71 at EGP 100) are excluded from the total and appear on a separate line totaling',
+          '. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.': '. The final report does not itemize the product of each order individually, except for hoodie S00022.',
           'تقرير المشتريات': 'Purchases Report',
           'المورد': 'Supplier',
           'كل الموردين': 'All suppliers',
@@ -1920,7 +2083,7 @@
           'مسودات': 'Drafts',
           'مستحق الموردين الإجمالي (لقطة)': 'Total due to suppliers (snapshot)',
           'أساس المبلغ': 'Amount basis',
-          'كل طلبات الشراء المفصلة في التقرير النهائي من مورد واحد مؤكد: شركة الجملة المتحدة للتوريدات — لذلك لا يظهر أي مورد آخر في الفلتر. الأسس الضريبية مختلفة بين الصفوف كما هو موضح في عمود «أساس المبلغ» (طلب الأحذية والكاب تكلفة 9,900 ج.م قبل الضريبة)، فإجمالي النتائج مجموع حسابي للصفوف الظاهرة بأسسها الموثقة. فاتورة مورد الهودي (move 56) باقية مسودة ولم تُرحَّل.': 'All purchase orders itemized in the final report are from one confirmed supplier: United Wholesale Trading Co. — so no other supplier appears in the filter. Tax bases differ between rows, as shown in the "Amount basis" column (the footwear & cap order cost EGP 9,900 before tax), so the results total is an arithmetic sum of the visible rows at their documented bases. The hoodie vendor bill (move 56) remains a draft and has not been posted.',
+          'كل طلبات الشراء المفصلة في التقرير النهائي من مورد واحد مؤكد: شركة الجملة المتحدة للتوريدات — لذلك لا يظهر أي مورد آخر في الفلتر. الأسس الضريبية مختلفة بين الصفوف كما هو موضح في عمود «أساس المبلغ» (طلب الأحذية والكاب تكلفة 9,900 ج.م قبل الضريبة)، فإجمالي النتائج مجموع حسابي للصفوف الظاهرة بأسسها الموثقة. فاتورة مورد الهودي (move 56) رُحّلت برقم BILL/2026/11/0014 بتاريخ 29 نوفمبر 2026.': 'All purchase orders itemized in the final report are from one confirmed supplier: United Wholesale Trading Co. — so no other supplier appears in the filter. Tax bases differ between rows, as shown in the "Amount basis" column (the footwear & cap order cost EGP 9,900 before tax), so the results total is an arithmetic sum of the visible rows at their documented bases. The hoodie vendor bill (move 56) was posted as BILL/2026/11/0014 on 29 November 2026.',
           'تقرير المخزون': 'Inventory Report',
           'المخزن': 'Warehouse',
           'كل المخازن': 'All warehouses',
@@ -1940,6 +2103,20 @@
           '+ خامات': '+ raw materials',
           '(قماش 76 متراً + خيط 10 + علب تغليف 0) = الإجمالي': '(fabric 76 meters + thread 10 + packaging boxes 0) = total',
           '47,581.49 ج.م': 'EGP 47,581.49',
+          '47,325.72 ج.م': 'EGP 47,325.72',
+          '47,325.73 ج.م': 'EGP 47,325.73',
+          '4,116.73 ج.م': 'EGP 4,116.73',
+          'قيمة المخزون حسب فئة المنتج — 29 نوفمبر 2026': 'Inventory value by product category — 29 November 2026',
+          'تيشرتات': 'T-Shirts',
+          'إكسسوارات': 'Accessories',
+          'منتجات تجارية': 'Trade Goods',
+          'دفتر الأستاذ': 'General ledger',
+          'ج.م — فرق تقريب 0.01': 'EGP — a 0.01 rounding difference',
+          'في لقطة المحاكاة — القماش يُقاس بالمتر وباقي البنود بالوحدة. الإجمالي المؤكد الأحدث بتاريخ 29 نوفمبر 2026:': 'in the simulation snapshot — fabric is measured in meters and the other items in units. The latest confirmed total, dated 29 November 2026:',
+          '(تقييم المخزون)، وفي دفتر الأستاذ': '(per the stock valuation), and in the general ledger',
+          'بفرق تقريب 0.01 — والتيشرتات في دفتر الأستاذ': 'with a 0.01 rounding difference — and T-shirts in the general ledger are',
+          '. قيمة كل مخزن على حدة غير موثقة، فلا تُقسَّم القيمة على الصفوف ولا تُخترع أرقام لها — وعند تفعيل فلتر (مخزن أو فئة) تُخفى بطاقة القيمة ويظهر تنبيه بأن القيمة المعروضة في اللوحة هي الإجمالي غير المفلتر.': '. The value of each warehouse on its own is not documented, so the value is not split across rows and no figures are invented for it — and when a filter (warehouse or category) is active, the value card is hidden and a note appears stating that the value shown in the dashboard is the unfiltered total.',
+          'تنبيه التصفية: بطاقة قيمة المخزون مخفية أثناء التصفية — القيمة الإجمالية المعروضة في اللوحة (47,325.72 ج.م) هي الإجمالي غير المفلتر لكل المخزون، ولا توجد قيمة موثقة للمخزن أو الفئة المفلترة على حدة.': 'Filter note: the inventory value card is hidden while filtering — the total value shown in the dashboard (EGP 47,325.72) is the unfiltered total for all inventory, and there is no documented value for the filtered warehouse or category on its own.',
           '— القماش يُقاس بالمتر وباقي البنود بالوحدة كما ورد في بيانات المحاكاة. قيمة كل مخزن على حدة غير موثقة في التقرير النهائي، لذلك لا تُقسَّم القيمة الإجمالية على الصفوف ولا تُخترع أرقام لها — عند فلترة مخزن واحد تظهر كميته فقط وتبقى القيمة الإجمالية كما هي في بطاقة الملخص مع هذا التوضيح.': '— Fabric is measured in meters and the other items in units, as stated in the simulation data. The value of each warehouse on its own is not documented in the final report, so the total value is not split across rows and no figures are invented for it — when a single warehouse is filtered, only its quantity is shown and the total value stays as is in the summary card, with this clarification.',
           'تقرير الرواتب': 'Payroll Report',
           'الموظف': 'Employee',
@@ -1982,15 +2159,24 @@
           'إجمالي ذمم الموردين المؤكد': 'Confirmed total supplier payables',
           'المرجع': 'Reference',
           'المستحق (ج.م)': 'Due (EGP)',
-          'ذمم العملاء المؤكدة كلها في فاتورة واحدة غير مدفوعة: INV/2026/00003 لصالح كمبيوتر هاوس (14,820 ج.م)؛ طلبات الأمانة مدفوعة بالكامل فمستحقها صفر، ومسودات عميل اختبار UAT غير مرحّلة فلا تنشئ مستحقاً. ذمم الموردين مؤكدة كإجمالي واحد (33,560 ج.م — حساب 220100) دون تفصيل فردي موثق لكل مورد، لذلك تظهر كصف إجمالي واحد ولا تُنسب كلها لمورد بعينه.': 'Confirmed customer receivables are all in one unpaid invoice: INV/2026/00003 owed by Computer House (EGP 14,820); Al-Amana orders are fully paid, so their balance due is zero, and the UAT Test Customer drafts are unposted, so they create no balance due. Supplier payables are confirmed as a single total (EGP 33,560 — account 220100) with no documented per-supplier breakdown, so they appear as one total row and are not attributed to a specific supplier.',
-          'تفصيل أعمار الذمم المؤكد (لقطة 27 نوفمبر 2026)': 'Confirmed receivables aging breakdown (snapshot 27 November 2026)',
+          'ذمم العملاء المؤكدة ثلاث فواتير غير مدفوعة: INV/2026/00003 لكمبيوتر هاوس (14,820 ج.م) وINV/2026/00009 (3,990 ج.م) وINV/2026/00010 (114 ج.م) — إجماليها 18,924 ج.م؛ وطلبات الأمانة مدفوعة بالكامل فمستحقها صفر. ذمم الموردين (حساب 220100) إجماليها المؤكد 50,841.19 ج.م، ويُعرض صف «مستحقات أخرى» بقيمة 500 ج.م — فاتورة مصروف أحمد سامي BILL/2026/11/0004 — حتى يكتمل تفصيل الذمم الدائنة إلى الإجمالي المؤكد كما في تفصيل الذمم بالأسفل.': 'Confirmed customer receivables are three unpaid invoices: INV/2026/00003 owed by Computer House (EGP 14,820), INV/2026/00009 (EGP 3,990) and INV/2026/00010 (EGP 114) — totaling EGP 18,924; and Al-Amana orders are fully paid, so their balance due is zero. Supplier payables (account 220100) have a confirmed total of EGP 50,841.19, and an "Other payables" row of EGP 500 — the Ahmed Samy expense bill BILL/2026/11/0004 — is shown so the payables breakdown sums to the confirmed total, as in the breakdown below.',
+          'تفصيل الذمم المؤكد (لقطة 29 نوفمبر 2026)': 'Confirmed balances breakdown (snapshot 29 November 2026)',
           'ذمم عملاء — مدينة:': 'Customer receivables:',
-          'فاتورة INV/2026/00003 (كمبيوتر هاوس) فقط —': 'Invoice INV/2026/00003 (Computer House) only —',
+          'INV/2026/00003 (كمبيوتر هاوس)': 'INV/2026/00003 (Computer House)',
+          '18,924 ج.م': 'EGP 18,924',
+          'فواتير موردين': 'Vendor bills',
+          '+ فواتير UAT': '+ UAT bills',
+          '+ مستحقات أخرى': '+ Other payables',
+          '(BILL/2026/11/0004 — فاتورة مصروف أحمد سامي) =': '(BILL/2026/11/0004 — Ahmed Samy expense bill) =',
+          '50,841.19 ج.م': 'EGP 50,841.19',
+          'الموردون — فواتير الموردين': 'Suppliers — vendor bills',
+          'مستحقات أخرى': 'Other payables',
+          'BILL/2026/11/0004 — فاتورة مصروف أحمد سامي': 'BILL/2026/11/0004 — Ahmed Samy expense bill',
           'ذمم موردين — دائنة:': 'Supplier payables:',
           '+ مصروف': '+ expense',
           '33,560 ج.م': 'EGP 33,560',
           'المرحلة الجديدة بعد المحاكاة': 'New Phase After the Simulation',
-          'جارية — محدّث بتاريخ 28 نوفمبر 2026': 'In progress — updated 28 November 2026',
+          'مكتملة — 28 نوفمبر 2026': 'Completed — 28 November 2026',
           'المحاكاة الستة أيام مغلقة وتقريرها النهائي مسلّم بأرقامه المؤكدة أعلاه ولا تتغير. النشاط التالي مرحلة جديدة منفصلة بأمر المالك بتاريخ 27 نوفمبر 2026 — وقد نُفّذت واعتُمدت، وكل الأرقام أدناه مؤكدة بفحوصات قراءة فقط مستقلة من Odoo (VERIFIED AFTER TESTING)، وكل البيانات تدريبية.': 'The six-day simulation is closed and its final report was delivered with the confirmed figures above, which do not change. The following activity is a separate new phase ordered by the owner on 27 November 2026 — it has been executed and approved, and all figures below are confirmed by independent read-only checks from Odoo (VERIFIED AFTER TESTING). All data is training data.',
           'المشتريات (الخطة 1) — مكتملة': 'Purchases (Plan 1) — Completed',
           'أمر الشراء': 'Purchase order',
@@ -2065,7 +2251,7 @@
           'حذاء رياضي': 'Running shoes',
           'كاب': 'Cap',
           'هودي شتوي (كل المقاسات)': 'Winter hoodie (all sizes)',
-          'أرقام لقطة المحاكاة في باقي اللوحة (المبيعات والمخزون والبنك والذمم والدائنون وميزان المراجعة) تبقى كما هي — لقطة 27 نوفمبر 2026 قبل اختبارات UAT — ولا تحل أرقام هذه المرحلة محلها.': 'The simulation snapshot figures elsewhere in the dashboard (sales, inventory, bank, receivables, payables, and trial balance) remain as they are — the 27 November 2026 snapshot before the UAT tests — and this phase\'s figures do not replace them.',
+          'بنود المحاكاة التفصيلية تبقى موثقة كما هي في تقريرها النهائي، وقد حُدّثت المؤشرات الرئيسية وأرقام البنك والمخزون والذمم وميزان المراجعة أعلى اللوحة إلى اللقطة المؤكدة بتاريخ 29 نوفمبر 2026 بعد ترحيل فاتورة الهودي BILL/2026/11/0014.': 'The detailed simulation items remain documented as they are in their final report, while the headline indicators and the bank, inventory, receivables, and trial balance figures at the top of the dashboard have been updated to the confirmed snapshot dated 29 November 2026, after posting the hoodie bill BILL/2026/11/0014.',
           'زيادة الكفاءة': 'Greater Efficiency',
           'أتمتة العمليات وتقليل الأخطاء': 'Process automation and fewer errors',
           'رؤية شاملة': 'Complete Visibility',
@@ -2080,7 +2266,7 @@
           'فريق دعم متخصص على مدار الساعة': 'A dedicated support team around the clock',
           '— لوحة تحكم شركة': '— dashboard of the',
           'على Odoo.': 'company on Odoo.',
-          'البيانات لقطة مؤكدة بتاريخ 27 نوفمبر 2026 من التقرير النهائي للمحاكاة — ليست مزامنة حية مع Odoo، وكل البيانات تدريبية وليست حقيقية.': 'The data is a confirmed snapshot dated 27 November 2026 from the final simulation report — not a live sync with Odoo, and all data is training data, not real.',
+          'البيانات لقطة مؤكدة بتاريخ 29 نوفمبر 2026 من التقرير النهائي للمحاكاة — ليست مزامنة حية مع Odoo، وكل البيانات تدريبية وليست حقيقية.': 'The data is a confirmed snapshot dated 29 November 2026 from the final simulation report — not a live sync with Odoo, and all data is training data, not real.',
           'مؤشرات رئيسية': 'Key Indicators',
           'ملخص الحسابات المؤكدة': 'Confirmed Accounts Summary',
           'أقسام النظام': 'System Sections',
@@ -2106,10 +2292,10 @@
           'الكميات المفلترة حسب المخزن': 'Filtered quantities by warehouse',
           'صافي الرواتب المفلترة حسب الموظف والشهر': 'Filtered net payroll by employee and month',
           'المستحقات المفلترة حسب الطرف': 'Filtered balances due by party',
-          'قبل المحاكاة — تاريخ غير موثق': 'Before the simulation — undocumented date',
+          '25–26 نوفمبر 2026': '25–26 November 2026',
           'غير موثّق': 'Undocumented',
           'غير مفصّل بالمنتج': 'Not itemized by product',
-          'أوامر قديمة مجمعة (3 أوامر)': 'Older orders grouped (3 orders)',
+          'أوامر قبل تنفيذ المحاكاة (4 أوامر)': 'Orders before the simulation (4 orders)',
           'مسودة UAT رقم 67': 'UAT draft No. 67',
           'مسودة UAT رقم 68': 'UAT draft No. 68',
           'مسودة UAT رقم 71': 'UAT draft No. 71',
@@ -2117,7 +2303,7 @@
           'P00017 — هودي': 'P00017 — Hoodie',
           'كما في التقرير (شامل الضريبة)': 'As in the report (tax included)',
           'تكلفة قبل الضريبة (+ ضريبة)': 'Cost before tax (+ tax)',
-          'شامل الضريبة — فاتورة مورد مسودة (move 56)': 'Tax included — draft vendor bill (move 56)',
+          'شامل الضريبة — فاتورة مورد مرحّلة BILL/2026/11/0014': 'Tax included — posted vendor bill BILL/2026/11/0014',
           'منتجات جاهزة (إجمالي المخزن)': 'Finished goods (warehouse total)',
           'قماش (بالمتر)': 'Fabric (per meter)',
           'خيط': 'Thread',
@@ -2127,13 +2313,38 @@
           'عميل': 'Customer',
           'مورد': 'Supplier',
           'مسودات 67 / 68 / 71': 'Drafts 67 / 68 / 71',
-          'حساب 220100': 'Account 220100'
+          'حساب 220100': 'Account 220100',
+          'النطاق: كل الأوامر المؤكدة — حتى 28 نوفمبر 2026': 'Scope: all confirmed orders — through 28 November 2026',
+          'النطاق: المحاكاة فقط — لقطة 27 نوفمبر 2026': 'Scope: simulation only — snapshot 27 November 2026',
+          'النطاق: لقطة المحاكاة — 27 نوفمبر 2026': 'Scope: simulation snapshot — 27 November 2026',
+          'النطاق: لقطة مؤكدة — 29 نوفمبر 2026': 'Scope: confirmed snapshot — 29 November 2026',
+          '— المنفذ أثناء المحاكاة فقط': '— executed during the simulation only',
+          '25 نوفمبر 2026': '25 November 2026',
+          '28 نوفمبر 2026': '28 November 2026',
+          '— قبل تنفيذ المحاكاة': '— before the simulation',
+          '، وأثناء المحاكاة': ', and during the simulation',
+          '26,520 ج.م': 'EGP 26,520',
+          '328 ج.م': 'EGP 328',
+          '(أمر S00003) لصالح كمبيوتر هاوس.': '(order S00003) owed by Computer House.',
+          'إجمالي النتائج المفلترة — مؤكدة فقط': 'Filtered total — confirmed only',
+          'الأمانة + كمبيوتر هاوس': 'Al-Amana + Computer House',
+          'مدفوعة جزئياً': 'Partially paid',
+          'مسودات UAT': 'UAT drafts',
+          'مستبعدة من الإجمالي — سجلات اختبار فقط': 'Excluded from the total — test records only',
+          'الإجمالي — أوامر مؤكدة فقط': 'Total — confirmed orders only',
+          'مسودات UAT (مستبعدة من الإجمالي)': 'UAT drafts (excluded from the total)',
+          'تم تجهيز ملف التصدير': 'Export file ready',
+          'اضغط «حفظ الملف» لتنزيله، أو انسخ محتواه من المربع بالأسفل والصقه في Excel.': 'Tap "Save file" to download it, or copy its content from the box below and paste it into Excel.',
+          'حفظ الملف': 'Save file',
+          'نسخ محتوى CSV': 'Copy CSV content',
+          'تم النسخ': 'Copied',
+          'إغلاق': 'Close'
         };
         window.__I18N_EN = EN;
 
-        var DYN_IDS = ['salesCount','salesTotal','salesPaid','salesUnpaid','salesDraft','salesBody','salesChart',
+        var DYN_IDS = ['salesCount','salesTotal','salesPaid','salesUnpaid','salesDraft','salesBody','salesChart','salesUatLine',
           'purchCount','purchTotal','purchConfirmed','purchDraft','purchBody','purchChart',
-          'invCount','invUnits','invBody','invChart',
+          'invCount','invUnits','invBody','invChart','invFilterNote',
           'payCount','payTotal','payPaid','payDraft','payBody','payChart',
           'recCount','recCustomers','recSuppliers','recBody','recChart'];
         DYN_IDS.forEach(function (id) {
