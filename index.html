@@ -1081,8 +1081,8 @@
             <p style="margin:6px 0 0; color:var(--muted); font-size:13.5px">
               كل تقرير بالأسفل فيه فلاتر شغالة (اليوم، العميل، المورد، المنتج/الفئة، الحالة) — أي تغيير في فلتر يحدّث
               الجدول والرسم البياني وبطاقات الملخص وعدد النتائج في نفس اللحظة، مع تصدير CSV وطباعة للنتيجة المفلترة فقط.
-              <b style="color:var(--text)">الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026، وكل البيانات تدريبية وليست حقيقية.</b>
-              الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 نوفمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).
+              <b style="color:var(--text)">الفلاتر تعمل على اللقطة المؤكدة حتى تاريخ 3 ديسمبر 2026، وكل البيانات تدريبية وليست حقيقية.</b>
+              الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 و28 نوفمبر و2 ديسمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).
             </p>
           </div>
 
@@ -1101,6 +1101,8 @@
                   <option value="all">كل الأيام</option>
                   <option value="d26">26 نوفمبر 2026</option>
                   <option value="d27">27 نوفمبر 2026</option>
+                  <option value="d28">28 نوفمبر 2026</option>
+                  <option value="d02dec">2 ديسمبر 2026</option>
                   <option value="before">قبل تنفيذ المحاكاة (25–26 نوفمبر 2026)</option>
                 </select>
               </div>
@@ -1158,7 +1160,7 @@
                 <tbody id="salesBody"></tbody>
               </table>
             </div>
-            <p class="table-note">إجمالي المبيعات المؤكد عند مسح كل الفلاتر: <b class="num">38,433 ج.م (8 أوامر مؤكدة فقط)</b>. صف «أوامر قبل تنفيذ المحاكاة» مجمّع بقيمة <b class="num">26,520 ج.م</b> ويضم S00001 (25/11/2026) وS00005 (25/11/2026) وS00016 (26/11/2026) وS00003 لكمبيوتر هاوس (<b class="num">14,820 ج.م</b> — أُنشئ 25/11 وأُكّد 26/11، وفاتورته INV/2026/00003 غير مدفوعة، والمدفوع من الصف 11,700 ج.م). مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م) مستبعدة من الإجمالي وتظهر في سطر منفصل بإجمالي <b class="num">328 ج.م</b>. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.</p>
+            <p class="table-note">إجمالي المبيعات المؤكد عند مسح كل الفلاتر: <b class="num">68,187 ج.م (12 أمراً مؤكداً)</b>. صف «أوامر قبل تنفيذ المحاكاة» مجمّع بقيمة <b class="num">26,520 ج.م</b> ويضم S00001 (25/11/2026) وS00005 (25/11/2026) وS00016 (26/11/2026) وS00003 لكمبيوتر هاوس (<b class="num">14,820 ج.م</b> — أُنشئ 25/11 وأُكّد 26/11، وفاتورته INV/2026/00003 غير مدفوعة، والمدفوع من الصف 11,700 ج.م). ويشمل الإجمالي أيضاً S00023 لعميل اختبار UAT بتاريخ 27/11/2026 بقيمة 3,990 ج.م غير مدفوعة (فاتورة INV/2026/00009)، وأمري الخطة الجديدة S00025 لكمبيوتر هاوس (13,395 ج.م) وS00026 للأمانة (9,690 ج.م) بتاريخ 28/11/2026 وكلاهما مدفوع، وبيع اليوم 7 S00027 لكمبيوتر هاوس بتاريخ 2/12/2026 بقيمة 2,679 ج.م مدفوعة (فاتورة INV/2026/00013 — تسليم WH/OUT/00013). مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م) مستبعدة من الإجمالي وتظهر في سطر منفصل بإجمالي <b class="num">328 ج.م</b>. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.</p>
           </section>
 
           <!-- Purchases report -->
@@ -1739,7 +1741,11 @@
           { ref: 'S00019', date: 'd26', dateLabel: '26 نوفمبر 2026', customer: 'كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 4902, status: 'paid', count: 1, kind: 'commercial' },
           { ref: 'S00020', date: 'd26', dateLabel: '26 نوفمبر 2026', customer: 'الأمانة', category: 'غير مفصّل بالمنتج', amount: 285, status: 'paid', count: 1, kind: 'commercial' },
           { ref: 'S00022', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'الأمانة', category: 'هودي', amount: 1026, status: 'paid', count: 1, kind: 'commercial' },
+          { ref: 'S00023', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 3990, status: 'unpaid', count: 1, kind: 'commercial' },
           { ref: 'أوامر قبل تنفيذ المحاكاة (4 أوامر)', date: 'before', dateLabel: '25–26 نوفمبر 2026', customer: 'الأمانة + كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 26520, status: 'mixed', paidPart: 11700, unpaidPart: 14820, count: 4, kind: 'commercial' },
+          { ref: 'S00025', date: 'd28', dateLabel: '28 نوفمبر 2026', customer: 'كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 13395, status: 'paid', count: 1, kind: 'commercial' },
+          { ref: 'S00026', date: 'd28', dateLabel: '28 نوفمبر 2026', customer: 'الأمانة', category: 'غير مفصّل بالمنتج', amount: 9690, status: 'paid', count: 1, kind: 'commercial' },
+          { ref: 'S00027', date: 'd02dec', dateLabel: '2 ديسمبر 2026', customer: 'كمبيوتر هاوس', category: 'غير مفصّل بالمنتج', amount: 2679, status: 'paid', count: 1, kind: 'commercial' },
           { ref: 'مسودة UAT رقم 67', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 114, status: 'draft', count: 1, kind: 'uat' },
           { ref: 'مسودة UAT رقم 68', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 114, status: 'draft', count: 1, kind: 'uat' },
           { ref: 'مسودة UAT رقم 71', date: 'd27', dateLabel: '27 نوفمبر 2026', customer: 'عميل اختبار UAT', category: 'غير مفصّل بالمنتج', amount: 100, status: 'draft', count: 1, kind: 'uat' }
@@ -2145,8 +2151,8 @@
           'المصدر الوحيد للأرقام: التقرير النهائي لمحاكاة الأيام الستة (27 نوفمبر 2026) — أي قسم بلا رقم مؤكد يظهر «لا توجد بيانات» بدل أي تقدير.': 'The sole source of the figures: the final report of the six-day simulation (27 November 2026) — any section without a confirmed figure shows "No data" instead of any estimate.',
           'فلاتر حقيقية تعيد حساب الجدول والرسم والإجماليات فوراً': 'Real filters that instantly recalculate the table, chart, and totals',
           'كل تقرير بالأسفل فيه فلاتر شغالة (اليوم، العميل، المورد، المنتج/الفئة، الحالة) — أي تغيير في فلتر يحدّث الجدول والرسم البياني وبطاقات الملخص وعدد النتائج في نفس اللحظة، مع تصدير CSV وطباعة للنتيجة المفلترة فقط.': 'Every report below has working filters (day, customer, supplier, product/category, status) — any filter change instantly updates the table, chart, summary cards, and result count, with CSV export and printing of the filtered result only.',
-          'الفلاتر تعمل على اللقطة المؤكدة بتاريخ 27 نوفمبر 2026، وكل البيانات تدريبية وليست حقيقية.': 'The filters run on the confirmed snapshot dated 27 November 2026, and all data is training data, not real.',
-          'الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 نوفمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).': 'The available days are only the documented days (25, 26 and 27 November 2026); the older orders are grouped under "Before the simulation" with their real dates documented from Odoo (25–26 November 2026).',
+          'الفلاتر تعمل على اللقطة المؤكدة حتى تاريخ 3 ديسمبر 2026، وكل البيانات تدريبية وليست حقيقية.': 'The filters run on the confirmed snapshot up to 3 December 2026, and all data is training data, not real.',
+          'الأيام المتاحة هي الأيام الموثقة فقط (25 و26 و27 و28 نوفمبر و2 ديسمبر 2026)، والأوامر الأقدم مجمّعة تحت «قبل تنفيذ المحاكاة» بتواريخها الحقيقية الموثقة من Odoo (25–26 نوفمبر 2026).': 'The available days are only the documented days (25, 26, 27 and 28 November and 2 December 2026); the older orders are grouped under "Before the simulation" with their real dates documented from Odoo (25–26 November 2026).',
           'تقرير المبيعات': 'Sales Report',
           'اليوم / التاريخ': 'Day / Date',
           'كل الأيام': 'All days',
@@ -2180,10 +2186,10 @@
           'التاريخ': 'Date',
           'الفئة': 'Category',
           'إجمالي المبيعات المؤكد عند مسح كل الفلاتر:': 'Confirmed sales total with all filters cleared:',
-          '38,433 ج.م (8 أوامر مؤكدة فقط)': 'EGP 38,433 (8 confirmed orders only)',
+          '68,187 ج.م (12 أمراً مؤكداً)': 'EGP 68,187 (12 confirmed orders)',
           '. صف «أوامر قبل تنفيذ المحاكاة» مجمّع بقيمة': '. The "Orders before the simulation" row is grouped at',
           'ويضم S00001 (25/11/2026) وS00005 (25/11/2026) وS00016 (26/11/2026) وS00003 لكمبيوتر هاوس (': 'and includes S00001 (25/11/2026), S00005 (25/11/2026), S00016 (26/11/2026) and S00003 for Computer House (',
-          '— أُنشئ 25/11 وأُكّد 26/11، وفاتورته INV/2026/00003 غير مدفوعة، والمدفوع من الصف 11,700 ج.م). مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م) مستبعدة من الإجمالي وتظهر في سطر منفصل بإجمالي': '— created on 25/11 and confirmed on 26/11, and its invoice INV/2026/00003 is unpaid, while the paid part of the row is EGP 11,700). UAT test drafts (67 and 68 at EGP 114, and 71 at EGP 100) are excluded from the total and appear on a separate line totaling',
+          '— أُنشئ 25/11 وأُكّد 26/11، وفاتورته INV/2026/00003 غير مدفوعة، والمدفوع من الصف 11,700 ج.م). ويشمل الإجمالي أيضاً S00023 لعميل اختبار UAT بتاريخ 27/11/2026 بقيمة 3,990 ج.م غير مدفوعة (فاتورة INV/2026/00009)، وأمري الخطة الجديدة S00025 لكمبيوتر هاوس (13,395 ج.م) وS00026 للأمانة (9,690 ج.م) بتاريخ 28/11/2026 وكلاهما مدفوع، وبيع اليوم 7 S00027 لكمبيوتر هاوس بتاريخ 2/12/2026 بقيمة 2,679 ج.م مدفوعة (فاتورة INV/2026/00013 — تسليم WH/OUT/00013). مسودات اختبار UAT (67 و68 بقيمة 114 ج.م، و71 بقيمة 100 ج.م) مستبعدة من الإجمالي وتظهر في سطر منفصل بإجمالي': '— created on 25/11 and confirmed on 26/11, and its invoice INV/2026/00003 is unpaid, while the paid part of the row is EGP 11,700). The total also includes S00023 for the UAT test customer dated 27/11/2026 worth EGP 3,990, unpaid (invoice INV/2026/00009), the two new-plan orders S00025 for Computer House (EGP 13,395) and S00026 for Al-Amana (EGP 9,690) dated 28/11/2026, both paid, and the Day 7 sale S00027 for Computer House dated 2/12/2026 worth EGP 2,679, paid (invoice INV/2026/00013 — delivery WH/OUT/00013). UAT test drafts (67 and 68 at EGP 114, and 71 at EGP 100) are excluded from the total and appear on a separate line totaling',
           '. التقرير النهائي لا يفصّل منتج كل أمر على حدة باستثناء هودي S00022.': '. The final report does not itemize the product of each order individually, except for hoodie S00022.',
           'تقرير المشتريات': 'Purchases Report',
           'المورد': 'Supplier',
